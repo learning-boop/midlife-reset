@@ -660,8 +660,6 @@ header.is-tucked{transform:translateY(-100%)}
    travel past on a loop, which meant waiting for one to come round. */
 .creds-strip{background:var(--white);border-top:1px solid var(--line);
   padding:40px 0 44px}
-.creds-label{text-align:center;font-size:12px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:26px}
 /* 40px between, not 52: eight marks at the wider gap needed 1,150px of the
    1,132 the page gives them, which left helfy alone on a second row */
 .creds-row{display:flex;flex-wrap:wrap;align-items:center;

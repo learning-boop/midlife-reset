@@ -8,14 +8,14 @@ import { accreditations } from '../data/content'
 // a closing statement of who stands behind the clinic — and because the footer
 // is on every page, so are they.
 //
-// The names ride along as alt text for anyone who cannot see the marks; the
-// full names and what each one is live in the qualifications section of Dr
-// Sarika's page.
+// There is no heading over them. The marks are recognisable on their own and a
+// label only made the band look like a disclaimer; the names ride along as alt
+// text for anyone who cannot see them, and the full names and what each one is
+// live in the qualifications section of Dr Sarika's page.
 export default function CredsStrip() {
   return (
     <div className="creds-strip">
       <div className="wrap">
-        <p className="creds-label">Registrations and accreditations</p>
         <div className="creds-row">
           {accreditations.map(([name, logo]) => (
             <img key={name} src={logo} alt={name} loading="lazy" />
