@@ -110,7 +110,14 @@ footer .logo-mark{background:var(--sand);border-radius:50%;
 .trust span{display:flex;align-items:center;gap:7px}
 .trust b{color:#fff;font-weight:500}
 .hero-photo{position:relative;background:var(--green-mid)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+/* 0%, not 22%. The crown of her head sits 5.8% down this photograph, so any
+   crop taking more than that off the top cuts into it — and the box is
+   wider than the photograph at every width below 1200px, so the crop falls
+   on the height: 9.6% off the top on a phone, 14.2% on a tablet. Anchoring
+   at the top takes nothing from it at any width. On a desktop the column is
+   narrow enough that the crop falls on the width instead and the top was
+   already untouched, so nothing changes there. */
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--green) 0%,rgba(31,61,51,0) 38%)}
 
 /* focus chips under the hero */
@@ -391,7 +398,13 @@ footer a:hover{color:#fff}
      the image's own height:100% never resolved and it took its intrinsic
      portrait shape instead, filling the whole first screen and pushing the
      headline and the booking button below the fold. */
-  .hero-photo{height:420px;order:-1}
+  /* 520px, not 420. Stacked above the copy the photograph spans the full
+     width, so at 768px a 420px band was a 1.79:1 letterbox cut from a
+     0.64 portrait: 36% of its height, which held her head only once the
+     crop stopped biting into the top of it. 520px shows 44% — head and
+     shoulders, framed rather than sliced — and the headline below it is
+     still on the first screen of an iPad. */
+  .hero-photo{height:520px;order:-1}
   .hero-photo::after{background:linear-gradient(180deg,rgba(31,61,51,.25),rgba(31,61,51,0) 40%)}
   .six,.cgrid,.appts,.tiers,.why{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps5{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -896,9 +909,12 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
   .six,.cgrid,.appts,.tiers,.why,.defs,.cardio-cols,.cols,.band-stats{gap:16px}
   .mech-list{gap:14px;margin-top:22px}
   .mech-list li{padding-top:14px}
-  /* the tall portraits are the last of it: 4/5 at 339px wide is a 424px band,
-     and a square crop holds the same subject in 85px less */
-  .founder .shot img,.nutri-img{aspect-ratio:1}
+  /* The square crop came off the portrait: it saved 85px of page length by
+     taking 10% off the top and 10% off the bottom of a 1122x1402 photograph,
+     and the first 5.6% of that photograph is the top of her head. 4/5 is the
+     shape the photograph is already cut to, so it is shown whole. The food
+     photograph beside it has no such subject and stays square. */
+  .nutri-img{aspect-ratio:1}
 }
 
 /* ═══ Qualifications, on Dr Sarika's own page ══════════════
