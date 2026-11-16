@@ -33,17 +33,28 @@ export default function Header() {
     <header className={hidden && !open ? 'is-tucked' : ''}>
       <div className="wrap nav">
         <Logo />
+        {/* Home is left out of this row and kept in the burger menu. The
+            wordmark to its left already links to /#top — the same address —
+            so on a wide screen it was the same link twice, and the 40px it
+            took is what lets the third booking button fit. The header's wrap
+            is capped at 1180px, so no screen is wide enough to hold all of
+            Home, seven links and three buttons. */}
         <nav className="nav-links">
-          {nav.map((n) => (
+          {nav.filter((n) => n.href !== '/#top').map((n) => (
             <SiteLink key={n.label} href={n.href}>
               {n.label}
             </SiteLink>
           ))}
         </nav>
-        {/* Two bookings: the free call for anyone still deciding, and the
-            appointment itself on helfy for anyone who already knows. */}
+        {/* Three bookings: the two ways of being seen, then the free call for
+            anyone still deciding. Face-to-face goes to the discovery call
+            rather than to the practice's website, because that is how one is
+            actually arranged. */}
         <div className="nav-cta">
           <BookLink href={site.appointmentUrl} className="btn btn-ghost">Virtual consultation</BookLink>
+          <BookLink className="btn btn-ghost" title={site.ctaFaceToFaceTitle}>
+            {site.ctaFaceToFace}
+          </BookLink>
           <BookLink>Discovery call</BookLink>
         </div>
         <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

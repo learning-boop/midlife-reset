@@ -24,6 +24,13 @@ export const site = {
   appointmentUrl: 'https://app.helfylabs.com/clinic?teamToken=0624C2',
   // the helfy button's words, shown on the fees page and on Dr Sarika's
   ctaAppointment: 'Book a virtual consultation',
+  // The header's third button. It goes to the discovery call, not to the
+  // practice's own site: a face-to-face appointment is arranged after that
+  // call, so sending someone straight to Great North Healthcare would land
+  // them in another clinic's booking system with no way back to Dr Sarika.
+  ctaFaceToFace: 'Face-to-face',
+  ctaFaceToFaceTitle:
+    'Face-to-face appointments at Great North Healthcare, Newcastle upon Tyne — arranged after a discovery call',
   // +44 7885 427419, supplied 4 November 2026. wa.me wants the number in
   // international form with no plus, spaces or leading zero; whatsappLabel is
   // the same number as a person would read it.
