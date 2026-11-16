@@ -301,9 +301,20 @@ details p{padding:0 0 24px;max-width:72ch}
 .mail{background:var(--sand);border-top:1px solid var(--line);padding:72px 0}
 .mail .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .mail h3{font-size:28px;margin-bottom:10px}
-.mail form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px}
+/* relative so the honeypot below has something to be absolute against */
+.mail form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;position:relative}
 .mail input{padding:15px 18px;border:1px solid var(--line);border-radius:var(--r-pill);font:inherit;font-size:16px;background:#fff}
 .mail input:focus{outline:2px solid var(--plum);border-color:transparent}
+/* The honeypot has to be reachable to be worth anything: a bot fills the
+   inputs it can see in the markup and skips display:none, so this is moved
+   off screen instead. It is taken out of the grid as well, or it would sit in
+   the row as a fourth column. */
+.mail .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;
+  opacity:0;pointer-events:none}
+/* the failure message sits under the whole row rather than in a cell of it */
+.mail-error{grid-column:1/-1;margin:2px 2px 0;font-size:14.5px;
+  color:var(--terracotta-deep)}
+.mail button[disabled]{opacity:.65;cursor:default}
 
 /* footer */
 footer{background:var(--green);color:#CFDAD3;padding:72px 0 120px}
