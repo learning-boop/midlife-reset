@@ -30,6 +30,9 @@ export const site = {
   // It leaves this site, so the title says where it goes before it is
   // clicked; BookLink opens it in a new tab, which keeps this page behind it.
   ctaFaceToFace: 'Face-to-face',
+  // the burger menu stacks its buttons full width, so the label can say what
+  // the short one in the header only implies
+  ctaFaceToFaceLong: 'Face-to-face appointment',
   ctaFaceToFaceTitle:
     'Face-to-face appointments at Great North Healthcare, Newcastle upon Tyne',
   // +44 7885 427419, supplied 4 November 2026. wa.me wants the number in

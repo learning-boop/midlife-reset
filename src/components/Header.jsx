@@ -66,6 +66,7 @@ export default function Header() {
         ))}
         <BookLink style={{ marginTop: 16, width: '100%' }} onClick={() => setOpen(false)}>Book a discovery call</BookLink>
         <BookLink href={site.appointmentUrl} className="btn btn-ghost" style={{ marginTop: 10, width: '100%' }} onClick={() => setOpen(false)}>Book a virtual consultation</BookLink>
+        <BookLink href={site.clinicUrl} className="btn btn-ghost" style={{ marginTop: 10, width: '100%' }} title={site.ctaFaceToFaceTitle} onClick={() => setOpen(false)}>{site.ctaFaceToFaceLong}</BookLink>
       </div>
     </header>
   )

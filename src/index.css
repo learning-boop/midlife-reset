@@ -335,9 +335,23 @@ footer a:hover{color:#fff}
 .sticky .t i{font-style:italic}
 .sticky small{display:block;color:var(--muted);font-size:13px;font-style:italic;font-family:var(--sans)}
 .sticky .r{display:flex;align-items:center;gap:12px}
+/* the sticky bar's two-length labels: full by default, the short pair only
+   where the phone rules below swap them */
+.lbl-tight{display:none}
 .wa{width:46px;height:46px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;flex:none}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+
+/* The bar's headline gives way to the buttons before the phone rules take
+   over. With three buttons the right-hand group wants 590px; at 768px that
+   left the sentence 62px to wrap in and the bar stood 216px tall, a third of
+   the screen. The sentence comes back only at 1200px, the same width the
+   header's own links return at, so the bar and the header change together
+   rather than one at a time. Below that the buttons are the bar, centred. */
+@media (max-width:1199.98px){
+  .sticky .t{display:none}
+  .sticky .wrap{justify-content:center}
+}
 
 /* The bar holds the wordmark, seven links and two booking buttons, and needs
    about 1,200px for all of it on one line. Below that it overran and the links
@@ -431,10 +445,14 @@ footer a:hover{color:#fff}
      type and padding keep both on one line, and stretch keeps them equal
      height if a label ever does wrap. */
   .sticky .r{width:100%;gap:10px;align-items:stretch}
-  /* "Virtual consultation" needs 125px of the 121px this left it, so the
-     padding and type come down rather than the label going back to two
-     lines; stretch still keeps the pair level on a narrower phone. */
-  .sticky .r .btn{flex:1;padding:13px 8px;font-size:12.5px}
+  /* Three buttons now, not two, so equal thirds no longer work: "Face-to-face"
+     needs more than a third and "Virtual" needs less. flex:1 1 auto lets each
+     take what its label asks for and share out what is left, and nowrap stops
+     "Face-to-face" breaking at its own hyphens. The short labels come in here
+     — at full length the three wrapped to three lines apiece. */
+  .sticky .r .btn{flex:1 1 auto;padding:13px 6px;font-size:12.5px;white-space:nowrap}
+  .lbl-full{display:none}
+  .lbl-tight{display:inline}
   .wa{width:48px;height:48px}
   footer{padding-bottom:100px}
   .fgrid{grid-template-columns:1fr;gap:34px}

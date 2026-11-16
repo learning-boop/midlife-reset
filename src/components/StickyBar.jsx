@@ -20,8 +20,24 @@ export default function StickyBar({ watchRef }) {
           <small>Doctor-led virtual and face-to-face consultations</small>
         </div>
         <div className="r">
-          <BookLink href={site.appointmentUrl} className="btn btn-ghost">Virtual consultation</BookLink>
-          <BookLink>Discovery call</BookLink>
+          {/* Three buttons and the WhatsApp circle do not fit a 375px phone at
+              full length — each label wrapped to three lines and the bar grew
+              from 64px to 90px. Both labels are rendered and one is hidden by
+              width, so the phone gets "Virtual / Face-to-face / Discovery",
+              which reads as a set of three, and every wider screen keeps the
+              full wording. A hidden span is not read aloud, so a screen
+              reader hears exactly one label per button. */}
+          <BookLink href={site.appointmentUrl} className="btn btn-ghost">
+            <span className="lbl-full">Virtual consultation</span>
+            <span className="lbl-tight">Virtual</span>
+          </BookLink>
+          <BookLink href={site.clinicUrl} className="btn btn-ghost" title={site.ctaFaceToFaceTitle}>
+            {site.ctaFaceToFace}
+          </BookLink>
+          <BookLink>
+            <span className="lbl-full">Discovery call</span>
+            <span className="lbl-tight">Discovery</span>
+          </BookLink>
           {/* another site, so it opens in its own tab with noopener, like the
               booking links either side of it */}
           <a className="wa" href={site.whatsapp} target="_blank" rel="noopener noreferrer"
