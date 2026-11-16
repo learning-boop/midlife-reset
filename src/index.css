@@ -435,7 +435,20 @@ footer a:hover{color:#fff}
   .hero-copy{padding:48px 24px 44px}
   .hero h1{font-size:clamp(27px,7.4vw,34px);margin-bottom:18px}
   .hero-intro{font-size:16px;margin-bottom:26px}
-  .hero-photo{height:min(44vh,330px)}
+  /* The whole photograph on a phone, asked for directly: no fixed height,
+     and the image carries its own 998x1562 so the band is exactly as tall
+     as the picture needs — 587px at 375px wide. Nothing is cropped in
+     either direction.
+     The height has to come off the container as well as the image. The
+     image's height:100% resolves against the container, so leaving a fixed
+     height there would keep cropping whatever aspect-ratio the image was
+     given; height:auto on both hands the sizing to the ratio.
+     This is the trade the fixed band was making: the headline now begins
+     around 756px down, so on a tall phone it is just in view and on a
+     short one it is a scroll away. Tablets keep the 520px band — the same
+     treatment there would be a 1,200px picture. */
+  .hero-photo{height:auto}
+  .hero-photo img{height:auto;aspect-ratio:998/1562}
   .hero-actions{margin-bottom:28px}
   .hero-actions .btn{width:100%}
   .trust{gap:12px 20px}
