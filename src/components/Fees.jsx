@@ -40,9 +40,19 @@ export default function Fees() {
             {site.ctaAppointment}
           </BookLink>
         </div>
+        {/* Where each kind of appointment actually happens. The standfirst
+            says both are available; this says where, which is the question
+            anyone weighing a face-to-face appointment asks next. */}
         <p className="booked-via">
           {fees.bookedVia}
           <img src="/images/helfy.png" alt="helfy by The Wellbeing Doctors" />
+        </p>
+        <p className="seen-at">
+          {fees.seenAt}{' '}
+          <a href={site.clinicUrl} target="_blank" rel="noopener noreferrer">
+            {site.clinic}
+          </a>
+          , {site.clinicCity}.
         </p>
       </div>
     </section>

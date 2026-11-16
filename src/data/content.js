@@ -29,6 +29,13 @@ export const site = {
   // the same number as a person would read it.
   whatsapp: 'https://wa.me/447885427419',
   whatsappLabel: '+44 7885 427419',
+  // Where face-to-face appointments are held, supplied 16 November 2026. A
+  // CQC-registered provider, which is what the hero's CQC line points at, so
+  // the two statements now have something behind them. "upon" is lower case:
+  // that is how the city sets its own name, and how the practice writes it.
+  clinic: 'Great North Healthcare',
+  clinicCity: 'Newcastle upon Tyne',
+  clinicUrl: 'https://gnhealth.co.uk/',
   byline: 'Dr Sarika Gorantyal · Lifestyle Medicine & Longevity Doctor',
   tagline: 'The science of living better, for longer.',
 }
@@ -341,6 +348,7 @@ export const fees = {
     'Appointments are available virtually or face to face. Not sure which is right for you? Start with a free discovery call.',
   ctaPrimary: 'Book your complimentary discovery call',
   bookedVia: 'Virtual appointments are booked through',
+  seenAt: 'Face-to-face appointments are at',
   items: [
     {
       name: 'Initial consultation',
@@ -419,7 +427,7 @@ export const journey = {
 export const faqs = [
   ['Is this the same as seeing my NHS GP?', 'No. This is a private, doctor-led service combining lifestyle medicine with clinical assessment. It runs alongside your NHS GP care, not instead of it.'],
   ['Do I need a blood test?', 'Not always. Where clinically appropriate, investigations will be organised as part of your assessment. If you already have recent results, these can be reviewed.'],
-  ['Are appointments online or in person?', 'Both. Virtual consultations are booked and held on helfy, the clinical platform I consult through, and face-to-face appointments can be booked after your discovery call.'],
+  ['Are appointments online or in person?', 'Both. Virtual consultations are booked and held on helfy, the clinical platform I consult through. Face-to-face appointments are held at Great North Healthcare in Newcastle upon Tyne, and can be booked after your discovery call.'],
   ['Do I need to choose a service before booking?', 'No. Most people start with a free discovery call, where we agree together on the right starting point.'],
   ['What if I have an urgent health concern?', 'This service does not provide emergency care. For urgent concerns, please contact your GP, NHS 111, or 999.'],
 ]

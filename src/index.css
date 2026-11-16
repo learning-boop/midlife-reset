@@ -835,8 +835,12 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
   /* relative, not static: the shot is the containing block for its own
      curtain, which is absolute with inset:0. Static leaves the curtain
      nothing to size against but the page, and it covers the screen until the
-     reveal fires — here in the founder section's green. */
-  .founder .shot{position:relative;width:100%;max-width:460px}
+     reveal fires — here in the founder section's green.
+     top:auto matters as much as the position. The desktop rule is sticky with
+     top:100px; relative honours that same offset, but paints the photograph
+     100px lower while leaving its box where it was — so it hung 56px out of
+     the section and over the Qualifications heading below. */
+  .founder .shot{position:relative;top:auto;width:100%;max-width:460px}
 }
 
 /* ═══ Phone length ════════════════════════════════════════
@@ -1033,6 +1037,12 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
    the same line as the text. The text goes above it. */
 .booked-via{margin-top:22px;font-size:14px;color:var(--muted)}
 .booked-via img{height:54px;width:auto;display:block;margin-top:10px}
+/* the face-to-face counterpart: same quiet register as the helfy line, with
+   the practice's name carrying the link rather than a bare address */
+.seen-at{margin-top:14px;font-size:14px;color:var(--muted)}
+.seen-at a{color:var(--green);text-decoration:underline;
+  text-underline-offset:3px;text-decoration-thickness:1px}
+.seen-at a:hover{color:var(--terracotta-deep)}
 
 /* legal pages: one column of prose, set for finding a clause rather than
    for being sold to */
@@ -1147,8 +1157,11 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
      relative, never static. The curtain inside a .shot is absolute with
      inset:0, so a static .shot leaves it no positioned ancestor and it sizes
      itself to the page instead: a full-screen white sheet over everything,
-     with only the sticky header above it. */
-  .aboutintro .shot{position:relative}
+     with only the sticky header above it.
+     The offset has to go with it: relative obeys the top:100px left over from
+     the sticky rule, which pushed the photograph 56px past the end of the
+     band and over the heading of the section beneath. */
+  .aboutintro .shot{position:relative;top:auto}
   /* one column: in two, the longer qualifications each wrap to a second line
      and the list stops reading as a list */
   .ai-creds{grid-template-columns:minmax(0,1fr)}
