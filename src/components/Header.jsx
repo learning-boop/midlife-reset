@@ -46,13 +46,12 @@ export default function Header() {
             </SiteLink>
           ))}
         </nav>
-        {/* Three bookings: the two ways of being seen, then the free call for
-            anyone still deciding. Face-to-face goes to the discovery call
-            rather than to the practice's website, because that is how one is
-            actually arranged. */}
+        {/* Three ways in: virtual on helfy, face to face at the practice that
+            holds them, and the free call for anyone still deciding. All three
+            leave for another site, which is why all three are BookLinks. */}
         <div className="nav-cta">
           <BookLink href={site.appointmentUrl} className="btn btn-ghost">Virtual consultation</BookLink>
-          <BookLink className="btn btn-ghost" title={site.ctaFaceToFaceTitle}>
+          <BookLink href={site.clinicUrl} className="btn btn-ghost" title={site.ctaFaceToFaceTitle}>
             {site.ctaFaceToFace}
           </BookLink>
           <BookLink>Discovery call</BookLink>
