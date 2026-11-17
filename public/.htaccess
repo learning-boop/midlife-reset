@@ -28,6 +28,19 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # The build writes a finished page for every route — menopause.html and the
+  # rest — so that anything which does not run JavaScript still gets that
+  # page's own title, description, canonical and link-preview tags instead of
+  # the home page's. Serve it here, internally: the address the visitor typed
+  # does not change, so /menopause stays /menopause.
+  #
+  # Files rather than folders on purpose. A folder would work too, but mod_dir
+  # answers /fees with a 301 to /fees/ before serving the index inside it, and
+  # that trailing slash is a second address for one page, which is exactly what
+  # the canonical tags are there to prevent.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([A-Za-z0-9_-]+)/?$ /$1.html [L]
+
   RewriteRule . /index.html [L]
 </IfModule>
 
