@@ -14,7 +14,11 @@ export const site = {
   // filling these in is all it takes to bring the line and the link back.
   // They held themidlifereset.uk, from the branding before the rename.
   domain: '',
-  email: '', // address only, no mailto: — the footer adds that
+  // Supplied 17 November 2026. Address only, no mailto: — the footer adds
+  // that. Mail for this domain is handled by the site's own server (its MX
+  // record points at itself), so the mailbox has to exist in cPanel for
+  // anything sent here to arrive.
+  email: 'drsarika@kayaresetclinic.co.uk',
   // Two different bookings, two different places. The discovery call is a free
   // 15 minutes on Dr Sarika's Google appointment page; a paid appointment is
   // booked on helfy, the clinical platform she consults through. Both links
