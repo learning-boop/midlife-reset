@@ -10,7 +10,10 @@ export default function Fees() {
       <div className="wrap">
         <div className="narrow-head">
           <p className="kicker">{fees.kicker}</p>
-          <FillText>{fees.title}</FillText>
+          {/* as="h1": this is the page's top heading and the page had no
+              h1 at all — FillText renders an h2 by default. The
+              wording is the client's and is untouched. */}
+          <FillText as="h1">{fees.title}</FillText>
           <p className="lede">{fees.intro}</p>
         </div>
         <div className="fee-list">

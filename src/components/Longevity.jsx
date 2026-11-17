@@ -10,7 +10,10 @@ export default function Longevity() {
       <div className="wrap">
         <div className="narrow-head">
           <p className="kicker">{l.kicker}</p>
-          <FillText>{l.title}</FillText>
+          {/* as="h1": this is the page's top heading and the page had no
+              h1 at all — FillText renders an h2 by default. The
+              wording is the client's and is untouched. */}
+          <FillText as="h1">{l.title}</FillText>
           <p className="lede">{l.intro}</p>
         </div>
 

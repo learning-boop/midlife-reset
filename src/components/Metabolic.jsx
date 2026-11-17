@@ -10,7 +10,10 @@ export default function Metabolic() {
       <div className="wrap">
         <div className="narrow-head">
           <p className="kicker">{m.kicker}</p>
-          <FillText>{m.title}</FillText>
+          {/* as="h1": this is the page's top heading and the page had no
+              h1 at all — FillText renders an h2 by default. The
+              wording is the client's and is untouched. */}
+          <FillText as="h1">{m.title}</FillText>
           <p className="lede">{m.intro}</p>
         </div>
 
