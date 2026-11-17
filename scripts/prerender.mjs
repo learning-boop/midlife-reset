@@ -41,11 +41,11 @@ import { tmpdir } from 'node:os'
 
 const DIST = resolve(process.cwd(), 'dist')
 
-// Keep in step with src/routes.jsx. '/' becomes index.html; the rest become
-// <name>.html, which .htaccess serves for the clean address. Directories were
-// the alternative and mod_dir redirects /fees to /fees/ to serve one, which
-// would fight the canonical tags.
-const ROUTES = ['/', '/menopause', '/metabolic', '/longevity', '/about', '/fees', '/privacy']
+// The one list, shared with the router and the sitemap. '/' becomes
+// index.html; the rest become <name>.html, which .htaccess serves for the
+// clean address. Directories were the alternative and mod_dir redirects /fees
+// to /fees/ to serve one, which would fight the canonical tags.
+import { paths as ROUTES } from '../src/data/pages.js'
 
 const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',

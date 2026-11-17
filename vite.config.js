@@ -2,15 +2,15 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { copyFileSync, existsSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { pages } from './src/data/pages.js'
 
 // The one place the live address is written down. Everything else in the build
 // is address-agnostic — no canonical tags, no absolute links — but a sitemap
 // has to give whole URLs, so it needs telling. Move the site and change this.
 const SITE_URL = 'https://kayaresetclinic.co.uk'
 
-// Keep in step with the routes in src/routes.jsx. They cannot be imported
-// here: that file is JSX, and this config is plain Node.
-const PAGES = ['/', '/menopause', '/metabolic', '/longevity', '/about', '/fees', '/privacy']
+// The one list, shared with the router and the prerenderer. data/pages.js
+// holds no JSX precisely so that this file can read it.
 
 // One app, one HTML file. The router decides what renders at each address, so
 // index.html is the only entry and Vite's default input is right.
@@ -65,13 +65,12 @@ function seoFiles() {
         '',
       ].join('\n')
 
-      const urls = PAGES.map((path) => [
+      const urls = pages.map(({ path, priority }) => [
         '  <url>',
         `    <loc>${SITE_URL}${path}</loc>`,
         `    <lastmod>${today}</lastmod>`,
-        // The home page is the one anyone should land on first; the rest sit
-        // a step below it. Search engines treat this as a hint at most.
-        `    <priority>${path === '/' ? '1.0' : '0.8'}</priority>`,
+        // Search engines treat this as a hint at most.
+        `    <priority>${priority || '0.8'}</priority>`,
         '  </url>',
       ].join('\n')).join('\n')
 
