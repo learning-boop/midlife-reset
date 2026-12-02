@@ -1075,21 +1075,52 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
 
 /* fees */
 .fees{background:var(--sand)}
+/* stretch, not start: the cards in a row match height so their buttons line up */
 .fee-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
-  align-items:start}
+  align-items:stretch}
+/* A column, so the button sits at the bottom of every card in a row whatever
+   the text above it runs to. The body takes the spare height rather than the
+   button taking an auto margin: an auto margin collapses to nothing on the
+   cards whose text already fills them, leaving the button against the text. */
 .fee{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);
-  padding:28px 26px;transition:border-color .35s ease,box-shadow .35s ease}
-.fee.pop{background:var(--clay-soft);border-color:var(--clay-tint)}
+  padding:28px 26px;transition:border-color .35s ease,box-shadow .35s ease;
+  display:flex;flex-direction:column;height:100%}
+.fee-body{flex:1}
+/* The signature programme, set apart as the client asked: the clinic's green
+   rather than the clay tint the rest of the site uses for emphasis, so it
+   reads as the one card that is different in kind and not merely popular. */
+.fee.pop{background:var(--green);border-color:var(--green);color:#fff}
+.fee.pop h3,.fee.pop .price,.fee.pop .fee-sub{color:#fff}
+.fee.pop p,.fee.pop .fee-inc li{color:#D7E2DC}
+.fee.pop .fee-meta,.fee.pop .fee-eyebrow,.fee.pop .fee-was{color:var(--sage)}
+.fee.pop .fee-inc li::before{color:var(--sage)}
+.fee-eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--terracotta-deep);font-weight:500;margin-bottom:10px}
 .fee-top{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
 .fee h3{font-size:21px;line-height:1.25}
 .fee .price{font-family:var(--serif);font-size:25px;color:var(--terracotta-deep);
   white-space:nowrap;flex:none}
+/* the standing price, deliberately quieter than the introductory one above it */
+.fee-was{font-size:13px;color:var(--muted);margin-top:4px}
 .fee-meta{font-size:13.5px;color:var(--terracotta-deep);margin:8px 0 12px}
 .fee p{font-size:15.5px;color:var(--muted)}
-.fee-inc{list-style:none;display:grid;gap:8px;margin-top:14px}
+.fee p+p{margin-top:10px}
+/* "Ideal for women experiencing" and "What's included" — a label for the list
+   under it, not a heading competing with the card's own name */
+.fee-sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);font-weight:600;margin:18px 0 0}
+.fee-inc{list-style:none;display:grid;gap:8px;margin-top:10px}
 .fee-inc li{display:flex;gap:10px;font-size:15px;color:var(--muted)}
 .fee-inc li::before{content:"–";color:var(--terracotta);flex:none}
+/* the "ideal for" list is a set of symptoms rather than a list of inclusions,
+   so it takes a dot instead of the dash the inclusions use */
+.fee-ideal li::before{content:"•"}
 .fee-note{margin-top:14px;font-size:14.5px;font-style:italic}
+.fee-cta{margin-top:22px;width:100%;text-align:center}
+/* the second group's heading, with room above it to separate the two sets */
+.fee-group{margin:54px 0 24px;font-size:clamp(23px,2.3vw,30px)}
+/* the four notes below are shorter and need no column of their own */
+.fee-list-extras{align-items:stretch}
 /* a pair of booking buttons: the discovery call and helfy, side by side */
 .cta-pair{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 /* The lockup is two lines — the wordmark over "by The Wellbeing Doctors" —

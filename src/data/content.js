@@ -356,6 +356,21 @@ export const longevity = {
   optional: 'Optional: VO2 max test — your cardiorespiratory fitness, one of the strongest predictors of long-term health. Available at an extra charge.',
 }
 
+// Supplied by Dr Sarika on 2 December 2026, replacing the eight-item list the
+// page carried before. Her wording throughout.
+//
+// Two groups now, not one. The four assessments and the programme are what
+// somebody is choosing between, so they lead; the shorter consultations and
+// the notes on ongoing care and blood tests follow under their own heading,
+// where they answer questions rather than compete for the decision.
+//
+// Each card carries its own button because each one leads somewhere
+// different. `ctaKind` names the destination rather than the address: the
+// addresses live in `site`, so a change of booking platform is one edit there
+// and not nine in here.
+//   discovery   — the free call on Dr Sarika's Google appointment page
+//   appointment — a paid booking on helfy
+//   enquire     — an email, for the two that are arranged case by case
 export const fees = {
   kicker: 'Fees',
   title: 'Our fees',
@@ -364,65 +379,157 @@ export const fees = {
   ctaPrimary: 'Book your complimentary discovery call',
   bookedVia: 'Virtual appointments are booked through',
   seenAt: 'Face-to-face appointments are at',
+
   items: [
     {
-      name: 'Initial consultation',
+      name: 'Menopause & Midlife Health Assessment',
       price: '£195',
       meta: '60 minutes',
-      body: 'A thorough first appointment for menopause, perimenopause or any midlife health concern. We go through your story, symptoms, medical and family history and goals, using your pre-appointment questionnaire, and create your personalised plan, including any blood tests needed. Your plan may include lifestyle guidance, and treatment where clinically appropriate.',
+      body: 'A comprehensive consultation for women navigating perimenopause, menopause and the wider health challenges of midlife.',
+      idealTitle: 'Ideal for women experiencing',
+      ideal: [
+        'Menopausal symptoms',
+        'Fatigue and low energy',
+        'Brain fog and poor concentration',
+        'Sleep disturbances',
+        'Weight and body composition changes',
+        'Concerns about long-term health',
+      ],
+      listTitle: 'What’s included',
+      list: [
+        'Pre-consultation health questionnaire',
+        'Detailed review of symptoms, medical and family history',
+        'Lifestyle and health assessment',
+        'Personalised management plan',
+        'Recommendations for investigations and treatment, including HRT where clinically appropriate',
+      ],
+      note: 'Blood tests and medication are charged separately where required.',
+      cta: 'Book your midlife assessment',
+      ctaKind: 'appointment',
     },
     {
-      name: 'Follow-up review',
-      price: '£85',
-      meta: '30 minutes',
-      body: 'To check how you’re responding to your plan, review any changes and adjust your care.',
-    },
-    {
-      name: 'Focused consultation',
-      price: '£95',
-      meta: '30 minutes',
-      body: 'Not sure which package is right for you? A shorter appointment to discuss one focused problem and get practical steps to optimise your lifestyle.',
-    },
-    {
-      name: 'Weight & Metabolic Health Programme',
+      name: 'Midlife Metabolic Health Assessment',
       price: '£325',
-      meta: '60-minute assessment · 45-minute results and plan appointment · for midlife women',
-      body: 'A comprehensive, doctor-led assessment of your metabolic risk, family history, eating patterns, activity, sleep and stress, followed by a 45-minute appointment to go through your blood results and agree a personalised nutrition, activity and strength plan, built around your food and culture.',
-      note: 'Covers both consultations and your personalised plan. Blood tests are charged separately.',
+      meta: 'Two comprehensive consultations',
+      body: 'Understand your metabolic health and the potential underlying contributors to changes in your weight, energy and body composition.',
+      idealTitle: 'Ideal for women experiencing',
+      ideal: [
+        'Difficulty managing weight despite lifestyle efforts',
+        'Increasing abdominal fat',
+        'Raised cholesterol or blood glucose',
+        'Concerns about insulin resistance',
+        'Changes in muscle mass and body composition',
+        'A family history of diabetes or cardiovascular disease',
+      ],
+      listTitle: 'What’s included',
+      list: [
+        'Pre-assessment health questionnaire',
+        '60-minute comprehensive medical and lifestyle assessment',
+        'Cardiometabolic risk assessment',
+        'Review of nutrition, physical activity, sleep and stress',
+        'Recommendations for appropriate blood tests',
+        '45-minute results and strategy consultation',
+        'Personalised nutrition, physical activity and lifestyle plan',
+        'Guidance on muscle preservation and sustainable weight management',
+      ],
+      note: 'Blood tests are charged separately.',
+      cta: 'Book your metabolic health assessment',
+      ctaKind: 'appointment',
+    },
+    {
+      // The signature programme, and the one card set apart on the page. The
+      // introductory figure leads because that is what the first five clients
+      // pay; `priceWas` keeps the standing price visible beside it rather than
+      // replacing it. Both figures need revisiting once those five are taken.
+      name: 'The Kaya Midlife Reset',
+      eyebrow: 'Signature 12-week programme',
+      price: '£695',
+      priceWas: 'Introductory price · usually £795',
+      meta: '12 weeks of personalised, doctor-led support',
+      body: 'A comprehensive programme designed for women who want to take control of their metabolic health, manage midlife weight changes and develop sustainable habits for long-term wellbeing.',
+      body2: 'Rather than focusing solely on the number on the scales, we take a whole-person approach to your health, addressing nutrition, muscle health, sleep, stress and metabolic risk.',
+      listTitle: 'What’s included',
+      list: [
+        '60-minute comprehensive initial assessment',
+        '45-minute results and personalised strategy consultation',
+        'Three 30-minute progress consultations',
+        'Personalised nutrition and lifestyle plan',
+        'Strength, movement and muscle preservation guidance',
+        'Sleep and stress management strategies',
+        'Regular structured check-ins',
+        'Progress monitoring and adjustments to your plan',
+        'End-of-programme review and long-term health strategy',
+      ],
+      focusTitle: 'Our focus',
+      focus: [
+        'Improving metabolic health',
+        'Supporting sustainable weight management',
+        'Preserving muscle and improving body composition',
+        'Supporting energy and overall wellbeing',
+        'Building lasting healthy habits',
+        'Reducing modifiable long-term health risks',
+      ],
+      note: 'Blood tests and medication are charged separately where required. Payment plans available.',
+      cta: 'Book your complimentary discovery call',
+      ctaKind: 'discovery',
       popular: true,
     },
     {
-      name: '12-Week Metabolic Transformation',
-      price: 'Price on enquiry',
-      meta: 'For midlife women',
-      body: 'The Weight & Metabolic Health Programme with 12 weeks of guided support: regular check-ins to track your progress, keep you accountable and adjust your plan as your body changes.',
-    },
-    {
-      name: 'Blood tests',
-      price: 'Priced separately',
-      meta: 'Arranged where clinically appropriate',
-      body: 'Your blood tests are chosen around your symptoms and history, and charged at cost. You’ll be told the price before anything is ordered.',
-    },
-    {
-      name: 'Longevity Assessment',
+      name: 'Longevity & Preventative Health Assessment',
       price: '£625',
-      meta: 'For men and women · advanced blood panel and DEXA scan included',
-      body: 'A comprehensive look at how you’re ageing, with a personalised plan to protect your heart, metabolic, muscle and bone health for the decades ahead.',
+      meta: 'For men and women',
+      body: 'Take a proactive approach to your health today to support a healthier, stronger and more independent future.',
+      body2: 'A comprehensive doctor-led assessment focusing on your cardiovascular, metabolic, muscle and bone health, alongside the lifestyle factors that influence healthy ageing.',
+      listTitle: 'What’s included',
       list: [
-        'Pre-assessment questionnaire',
-        '60-minute consultation — your medical and family history, lifestyle and goals',
-        'Advanced blood panel — metabolic, cardiovascular, inflammatory and hormonal markers',
-        'DEXA scan — muscle mass, visceral fat and bone density',
-        '45-minute results and strategy review — everything explained in full',
-        'Personalised longevity plan — fitness, strength, nutrition, sleep and stress, in writing to keep',
+        'Comprehensive pre-assessment questionnaire',
+        '60-minute medical and lifestyle consultation',
+        'Advanced blood panel tailored to your clinical needs',
+        'DEXA assessment, subject to clinical suitability',
+        'Cardiovascular and metabolic risk assessment',
+        'Review of nutrition, physical activity, sleep and stress',
+        '45-minute results and strategy consultation',
+        'Personalised written longevity and preventative health plan',
       ],
-      note: 'VO2 max testing (cardiorespiratory fitness) can be added at an extra charge, price on enquiry.',
+      note: 'VO₂ max testing can be arranged at an additional cost.',
+      cta: 'Enquire about your longevity assessment',
+      ctaKind: 'enquire',
+    },
+  ],
+
+  extrasTitle: 'Additional consultations and ongoing care',
+  extras: [
+    {
+      name: 'Focused Lifestyle Health Consultation',
+      price: '£95',
+      meta: '30 minutes',
+      body: 'A standalone consultation for individuals seeking professional guidance on one specific lifestyle or metabolic health concern.',
+      body2: 'Suitable for focused discussions around nutrition, sleep, physical activity, weight management or healthy ageing.',
+      note: 'More complex medical concerns may require a comprehensive initial assessment.',
+      cta: 'Book a focused consultation',
+      ctaKind: 'appointment',
     },
     {
-      name: 'Ongoing support packages',
-      price: 'Price on enquiry',
-      meta: '6-week · 3-monthly · 6-monthly check-ins',
-      body: 'Regular check-ins to keep your plan on track, review progress and adjust as you go. Packages and prices are available on enquiry.',
+      name: 'Follow-Up Review',
+      price: '£85',
+      meta: '30 minutes',
+      body: 'For existing patients who would benefit from reviewing their progress, discussing treatment or making adjustments to their personalised health plan.',
+      cta: 'Book a follow-up',
+      ctaKind: 'appointment',
+    },
+    {
+      name: 'Ongoing Health Support',
+      body: 'For patients who have completed an assessment or programme and would like continued guidance, accountability and progress monitoring.',
+      body2: 'Personalised follow-up arrangements are available according to your individual health needs.',
+      cta: 'Enquire about ongoing support',
+      ctaKind: 'enquire',
+    },
+    {
+      // No button on this one: it is a note about how investigations are
+      // charged, not something anybody books.
+      name: 'Blood Tests & Additional Investigations',
+      body: 'Investigations are recommended according to your medical history, symptoms and individual clinical needs.',
+      body2: 'Unless specifically included within your chosen assessment, blood tests and additional investigations are charged separately. All costs will be discussed before investigations are arranged.',
     },
   ],
 }

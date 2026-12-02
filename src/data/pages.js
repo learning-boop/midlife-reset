@@ -55,7 +55,7 @@ export const pages = [
     path: '/fees',
     title: 'Fees | Kaya Reset Clinic',
     description:
-      'Fees for consultations, the Weight & Metabolic Health Programme and the Longevity Assessment with Dr Sarika Gorantyal, including the cancellation policy. Appointments virtually or face to face.',
+      'Fees for midlife health, metabolic and longevity assessments and The Kaya Midlife Reset programme with Dr Sarika Gorantyal. Virtually or face to face.',
   },
   {
     path: '/privacy',
