@@ -1116,6 +1116,62 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
    so it takes a dot instead of the dash the inclusions use */
 .fee-ideal li::before{content:"•"}
 .fee-note{margin-top:14px;font-size:14.5px;font-style:italic}
+/* the Reset's offset for anyone who has already paid for the assessment */
+.fee-callout{margin-top:14px;padding:12px 14px;border-radius:var(--r-img);
+  background:var(--sand);font-size:14.5px;color:var(--ink)}
+.fee.pop .fee-callout{background:rgba(255,255,255,.1);color:#fff}
+/* "Introductory price for the first 10 patients." — a condition on the price
+   above it, so it sits with the price and not with the description */
+.fee-lede{font-size:14.5px;font-style:italic;margin-bottom:12px}
+
+/* ── the comparison table ─────────────────────────────────────────────
+   A real table on a wide screen. Below 760px the column headings are hidden
+   and every cell becomes its own labelled line: five services across four
+   columns cannot be read at 375px, and a table that scrolls sideways is
+   worse than one that restacks. */
+.fee-compare{width:100%;border-collapse:collapse;background:#fff;
+  border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.fee-compare th,.fee-compare td{text-align:left;vertical-align:top;
+  padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.fee-compare thead th{background:var(--sand);color:var(--ink);font-weight:600;
+  font-size:12.5px;letter-spacing:.07em;text-transform:uppercase}
+.fee-compare tbody tr:last-child th,.fee-compare tbody tr:last-child td{border-bottom:0}
+.fee-compare tbody th{font-weight:600;color:var(--ink);width:34%}
+.fee-compare td{color:var(--muted)}
+.fc-price{display:block;margin-top:4px;font-family:var(--serif);
+  font-size:17px;color:var(--terracotta-deep);font-weight:400}
+.fee-compare-note{margin-top:16px;font-size:15.5px;color:var(--muted)}
+
+/* the free call: the one thing on this page that is bookable */
+.fee-discovery{background:var(--sand);border-color:var(--sand-deep);max-width:640px}
+
+.fee-prose{max-width:62ch;font-size:16px;color:var(--muted)}
+.fee-booking{list-style:none;display:grid;gap:10px;max-width:62ch;font-size:16px;
+  color:var(--muted)}
+.fee-booking li{padding-left:18px;position:relative}
+.fee-booking li::before{content:"";position:absolute;left:0;top:9px;width:6px;
+  height:6px;border-radius:50%;background:var(--sage)}
+.fee-booking strong{color:var(--ink);font-weight:600}
+
+@media (max-width:759.98px){
+  .fee-compare,.fee-compare tbody,.fee-compare tr,.fee-compare th,
+  .fee-compare td{display:block;width:auto}
+  .fee-compare thead{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap}
+  /* the row is the separator here; the per-cell borders of the wide layout
+     would draw a line between a service and its own two lines of detail */
+  .fee-compare th,.fee-compare td{border-bottom:0}
+  .fee-compare tbody tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .fee-compare tbody tr:last-child{border-bottom:0}
+  /* width:auto has to beat `.fee-compare tbody th`, which is the more
+     specific selector: left at 34% the service names wrapped a word to a line */
+  .fee-compare tbody th{width:auto;padding-bottom:6px;font-size:16px}
+  .fee-compare td{padding-top:0;padding-bottom:10px}
+  /* the column heading comes back as a label on the cell itself */
+  .fee-compare td::before{content:attr(data-label);display:block;
+    font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--terracotta-deep);margin-bottom:3px}
+}
 .fee-cta{margin-top:22px;width:100%;text-align:center}
 /* the second group's heading, with room above it to separate the two sets */
 .fee-group{margin:54px 0 24px;font-size:clamp(23px,2.3vw,30px)}

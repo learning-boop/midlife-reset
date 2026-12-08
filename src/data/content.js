@@ -356,66 +356,133 @@ export const longevity = {
   optional: 'Optional: VO2 max test — your cardiorespiratory fitness, one of the strongest predictors of long-term health. Available at an extra charge.',
 }
 
-// Supplied by Dr Sarika on 2 December 2026, replacing the eight-item list the
-// page carried before. Her wording throughout.
+// "Kaya Reset Clinic – Fees page copy", Sarika Saranga, 5 December 2026. Her
+// wording throughout. It replaces the list she sent on 2 December: every
+// figure moved, two services arrived and one went.
 //
-// Two groups now, not one. The four assessments and the programme are what
-// somebody is choosing between, so they lead; the shorter consultations and
-// the notes on ongoing care and blood tests follow under their own heading,
-// where they answer questions rather than compete for the decision.
-//
-// Each card carries its own button because each one leads somewhere
-// different. `ctaKind` names the destination rather than the address: the
-// addresses live in `site`, so a change of booking platform is one edit there
-// and not nine in here.
-//   discovery   — the free call on Dr Sarika's Google appointment page
-//   appointment — a paid booking on helfy
-//   enquire     — an email, for the two that are arranged case by case
+// The shape of the page changed with it. The old one was a wall of priced
+// cards; this one opens with a table to choose from, then offers the free
+// call, then sets each service out in full. That ordering is the copy's own
+// argument — "Every service starts with a free discovery call" — which is
+// also why the cards no longer carry their own booking buttons. Sending
+// someone straight to a paid booking would contradict the page.
 export const fees = {
   kicker: 'Fees',
-  title: 'Our fees',
+  title: 'Fees',
   intro:
-    'Appointments are available virtually or face to face. Not sure which is right for you? Start with a free discovery call.',
-  ctaPrimary: 'Book your complimentary discovery call',
-  bookedVia: 'Virtual appointments are booked through',
-  seenAt: 'Face-to-face appointments are at',
+    'Clear, upfront pricing for doctor-led care. Every service starts with a free discovery call, so you know exactly what you need and what it will cost before you book.',
 
+  // The comparison table. Four columns on a wide screen; on a phone each row
+  // becomes its own small block, since a four-column table at 375px is
+  // unreadable whichever way it is cut.
+  compareTitle: 'Which service is right for me?',
+  compareHead: ['Service', 'Best for', 'What’s included'],
+  compare: [
+    {
+      service: 'Menopause & Midlife Health Assessment',
+      price: '£165',
+      bestFor: 'Menopause symptoms and HRT advice',
+      included: 'One 60-minute consultation',
+    },
+    {
+      service: 'Doctor-Led Weight Management',
+      price: '£110 then £59/month',
+      bestFor: 'Ongoing weight loss with medical treatment',
+      included: 'Monthly doctor reviews',
+    },
+    {
+      service: 'Midlife Metabolic Health Assessment',
+      price: '£225 introductory price (usually £275)',
+      bestFor: 'Understanding your metabolic risk (one-off)',
+      included: 'Two consultations, including a results review',
+    },
+    {
+      service: 'The Kaya Midlife Reset',
+      price: 'Price on enquiry',
+      bestFor: '12 weeks of lifestyle change, no medication',
+      included: '12 weeks, 5 consultations and regular check-ins',
+    },
+    {
+      service: 'Longevity & Preventative Health Assessment',
+      price: 'Price on enquiry',
+      bestFor: 'Prevention for men and women',
+      included: 'Advanced bloods, DEXA scan and two consultations',
+    },
+  ],
+  compareNote:
+    'Not sure which is right for you? Book a free discovery call and we’ll recommend the best starting point.',
+
+  startTitle: 'Not sure where to start?',
+  discovery: {
+    name: 'Free Discovery Call',
+    price: 'Free',
+    meta: '15 minutes · by phone or video',
+    body: 'A relaxed chat about your health goals. We’ll recommend the right starting point for you, with no obligation to continue.',
+    cta: 'Book your free discovery call',
+  },
+
+  itemsTitle: 'Assessments and programmes',
   items: [
     {
       name: 'Menopause & Midlife Health Assessment',
-      price: '£195',
+      price: '£165',
       meta: '60 minutes',
-      body: 'A comprehensive consultation for women navigating perimenopause, menopause and the wider health challenges of midlife.',
+      body: 'A comprehensive consultation for women navigating the symptoms of perimenopause and menopause, including whether HRT is right for you.',
       idealTitle: 'Ideal for women experiencing',
       ideal: [
         'Menopausal symptoms',
         'Fatigue and low energy',
         'Brain fog and poor concentration',
         'Sleep disturbances',
-        'Weight and body composition changes',
-        'Concerns about long-term health',
+        'Hot flushes and night sweats',
+        'Mood changes, anxiety or low mood',
       ],
       listTitle: 'What’s included',
       list: [
         'Pre-consultation health questionnaire',
-        'Detailed review of symptoms, medical and family history',
+        'Review of your symptoms, medical and family history',
         'Lifestyle and health assessment',
         'Personalised management plan',
         'Recommendations for investigations and treatment, including HRT where clinically appropriate',
       ],
-      note: 'Blood tests and medication are charged separately where required.',
-      cta: 'Book your midlife assessment',
-      ctaKind: 'appointment',
+      note: 'Blood tests and medication are charged separately.',
+    },
+    {
+      name: 'Doctor-Led Weight Management',
+      price: '£110',
+      meta: 'Initial consultation · then £59 per month',
+      body: 'Ongoing, doctor-led weight management for women who may benefit from medical treatment alongside lifestyle support. The focus is losing fat while protecting muscle, with safe monitoring every month.',
+      idealTitle: 'Ideal for women experiencing',
+      ideal: [
+        'Weight gain that hasn’t shifted despite lifestyle efforts',
+        'Increasing abdominal fat',
+        'Interest in medical treatment, where clinically suitable',
+      ],
+      listTitle: 'What’s included',
+      list: [
+        '45-minute initial consultation and eligibility assessment',
+        'Review of your medical history, weight and metabolic health',
+        'Discussion of all treatment options, including medication where clinically appropriate',
+        'Personalised nutrition and activity plan focused on protecting muscle',
+        'Monthly 20-minute doctor review: progress, side effects and plan adjustments',
+        'Support between appointments',
+      ],
+      note: 'Medication, if prescribed, is bought separately from any UK pharmacy, so you can choose the best price. Blood tests are charged separately. Minimum 3 months; cancel anytime after that.',
     },
     {
       name: 'Midlife Metabolic Health Assessment',
-      price: '£325',
-      meta: 'Two comprehensive consultations',
-      body: 'Understand your metabolic health and the potential underlying contributors to changes in your weight, energy and body composition.',
+      price: '£225',
+      // The introductory figure leads because that is what the first ten
+      // patients pay; the standing price stays beside it rather than being
+      // replaced. Both need revisiting once those ten are taken.
+      priceWas: 'Introductory price · usually £275',
+      meta: 'Two consultations (60 + 45 minutes)',
+      lede: 'Introductory price for the first 10 patients.',
+      body: 'A one-off assessment to understand your metabolic health and future risk, with a clear plan to act on. If you need ongoing support, it leads naturally into a programme.',
       idealTitle: 'Ideal for women experiencing',
       ideal: [
-        'Difficulty managing weight despite lifestyle efforts',
-        'Increasing abdominal fat',
+        'Wanting to understand your metabolic risk before it becomes a problem',
+        'Prediabetes or a borderline blood test result',
         'Raised cholesterol or blood glucose',
         'Concerns about insulin resistance',
         'Changes in muscle mass and body composition',
@@ -424,114 +491,88 @@ export const fees = {
       listTitle: 'What’s included',
       list: [
         'Pre-assessment health questionnaire',
-        '60-minute comprehensive medical and lifestyle assessment',
-        'Cardiometabolic risk assessment',
-        'Review of nutrition, physical activity, sleep and stress',
-        'Recommendations for appropriate blood tests',
-        '45-minute results and strategy consultation',
-        'Personalised nutrition, physical activity and lifestyle plan',
-        'Guidance on muscle preservation and sustainable weight management',
+        '60-minute assessment, including your cardiometabolic risk',
+        'Review of nutrition, activity, sleep and stress',
+        'Recommended blood tests',
+        '45-minute results consultation',
+        'Personalised nutrition, activity and lifestyle plan',
+        'Guidance on protecting muscle and bone health',
       ],
       note: 'Blood tests are charged separately.',
-      cta: 'Book your metabolic health assessment',
-      ctaKind: 'appointment',
     },
     {
-      // The signature programme, and the one card set apart on the page. The
-      // introductory figure leads because that is what the first five clients
-      // pay; `priceWas` keeps the standing price visible beside it rather than
-      // replacing it. Both figures need revisiting once those five are taken.
       name: 'The Kaya Midlife Reset',
-      eyebrow: 'Signature 12-week programme',
-      price: '£695',
-      priceWas: 'Introductory price · usually £795',
-      meta: '12 weeks of personalised, doctor-led support',
-      body: 'A comprehensive programme designed for women who want to take control of their metabolic health, manage midlife weight changes and develop sustainable habits for long-term wellbeing.',
-      body2: 'Rather than focusing solely on the number on the scales, we take a whole-person approach to your health, addressing nutrition, muscle health, sleep, stress and metabolic risk.',
-      listTitle: 'What’s included',
+      eyebrow: 'Signature programme',
+      price: 'Price on enquiry',
+      meta: '12 weeks · payment plans available',
+      body: 'A lifestyle-led programme, without medication, for women who want to take control of their metabolic health, manage midlife weight changes and build sustainable habits for long-term wellbeing.',
+      body2: 'Rather than focusing only on the scales, we take a whole-person approach to nutrition, muscle health, sleep, stress and metabolic risk.',
       list: [
-        '60-minute comprehensive initial assessment',
-        '45-minute results and personalised strategy consultation',
+        '60-minute initial assessment',
+        '45-minute results and strategy consultation',
         'Three 30-minute progress consultations',
         'Personalised nutrition and lifestyle plan',
-        'Strength, movement and muscle preservation guidance',
-        'Sleep and stress management strategies',
-        'Regular structured check-ins',
-        'Progress monitoring and adjustments to your plan',
-        'End-of-programme review and long-term health strategy',
+        'Strength and muscle guidance',
+        'Sleep and stress strategies',
+        'Regular check-ins and progress monitoring',
+        'End-of-programme review',
       ],
-      focusTitle: 'Our focus',
-      focus: [
-        'Improving metabolic health',
-        'Supporting sustainable weight management',
-        'Preserving muscle and improving body composition',
-        'Supporting energy and overall wellbeing',
-        'Building lasting healthy habits',
-        'Reducing modifiable long-term health risks',
-      ],
-      note: 'Blood tests and medication are charged separately where required. Payment plans available.',
-      cta: 'Book your complimentary discovery call',
-      ctaKind: 'discovery',
+      note: 'Blood tests and medication are charged separately.',
+      callout:
+        'Already had a Midlife Metabolic Health Assessment in the last 3 months? Your assessment fee is deducted from the Reset.',
       popular: true,
     },
     {
       name: 'Longevity & Preventative Health Assessment',
-      price: '£625',
-      meta: 'For men and women',
-      body: 'Take a proactive approach to your health today to support a healthier, stronger and more independent future.',
-      body2: 'A comprehensive doctor-led assessment focusing on your cardiovascular, metabolic, muscle and bone health, alongside the lifestyle factors that influence healthy ageing.',
-      listTitle: 'What’s included',
+      price: 'Price on enquiry',
+      meta: 'For men and women · two consultations (60 + 45 minutes)',
+      body: 'For men and women with no current symptoms who want to stay well for longer. A detailed check of your heart, metabolic, muscle and bone health, so you can act early.',
       list: [
-        'Comprehensive pre-assessment questionnaire',
-        '60-minute medical and lifestyle consultation',
-        'Advanced blood panel tailored to your clinical needs',
-        'DEXA assessment, subject to clinical suitability',
+        'Pre-assessment health questionnaire',
+        'Advanced blood panel, tailored to you (included)',
+        'DEXA body composition scan, subject to clinical suitability (included)',
         'Cardiovascular and metabolic risk assessment',
-        'Review of nutrition, physical activity, sleep and stress',
-        '45-minute results and strategy consultation',
-        'Personalised written longevity and preventative health plan',
+        'Review of lifestyle factors',
+        '60-minute consultation and 45-minute results consultation',
+        'Personalised written plan',
       ],
-      note: 'VO₂ max testing can be arranged at an additional cost.',
-      cta: 'Enquire about your longevity assessment',
-      ctaKind: 'enquire',
     },
   ],
 
-  extrasTitle: 'Additional consultations and ongoing care',
+  extrasTitle: 'Follow-up and ongoing care',
   extras: [
-    {
-      name: 'Focused Lifestyle Health Consultation',
-      price: '£95',
-      meta: '30 minutes',
-      body: 'A standalone consultation for individuals seeking professional guidance on one specific lifestyle or metabolic health concern.',
-      body2: 'Suitable for focused discussions around nutrition, sleep, physical activity, weight management or healthy ageing.',
-      note: 'More complex medical concerns may require a comprehensive initial assessment.',
-      cta: 'Book a focused consultation',
-      ctaKind: 'appointment',
-    },
     {
       name: 'Follow-Up Review',
       price: '£85',
-      meta: '30 minutes',
-      body: 'For existing patients who would benefit from reviewing their progress, discussing treatment or making adjustments to their personalised health plan.',
-      cta: 'Book a follow-up',
-      ctaKind: 'appointment',
+      meta: '30 minutes · existing patients',
+      body: 'Review your progress and adjust your plan.',
     },
     {
-      name: 'Ongoing Health Support',
-      body: 'For patients who have completed an assessment or programme and would like continued guidance, accountability and progress monitoring.',
-      body2: 'Personalised follow-up arrangements are available according to your individual health needs.',
-      cta: 'Enquire about ongoing support',
-      ctaKind: 'enquire',
-    },
-    {
-      // No button on this one: it is a note about how investigations are
-      // charged, not something anybody books.
-      name: 'Blood Tests & Additional Investigations',
-      body: 'Investigations are recommended according to your medical history, symptoms and individual clinical needs.',
-      body2: 'Unless specifically included within your chosen assessment, blood tests and additional investigations are charged separately. All costs will be discussed before investigations are arranged.',
+      name: 'Ongoing Support and Care',
+      price: '£60',
+      meta: 'Per month',
+      body: 'Continued guidance, accountability and progress monitoring after an assessment or programme, arranged around your needs.',
     },
   ],
+
+  bloodTitle: 'Blood tests and investigations',
+  bloodBody:
+    'Blood tests are included in the Longevity & Preventative Health Assessment. For other services, they are charged separately. We always discuss and confirm costs with you before arranging any tests.',
+
+  bookingTitle: 'Booking',
+  booking: [
+    ['Online appointments', ''],
+    ['Face-to-face appointments', 'in Newcastle upon Tyne, booked after your discovery call'],
+  ],
+  bookingCta: 'Book your free discovery call',
+
+  // Kept from the page as it stood: the platform virtual appointments are
+  // booked on, and the practice the face-to-face ones are held at. The new
+  // copy says Newcastle upon Tyne without naming either, and both were asked
+  // for by name in November, so they stay as the detail under the booking
+  // lines rather than being dropped.
+  bookedVia: 'Virtual appointments are booked through',
+  seenAt: 'Face-to-face appointments are at',
 }
 
 // Rendered by Journey.jsx, which draws a numbered track that fills as you scroll.
