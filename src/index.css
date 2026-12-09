@@ -48,11 +48,17 @@ section{padding:var(--sp-section) 0}
 
 /* nav */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-/* Trimmed twice now, for the same reason each time: .wrap caps at 1180px, so
-   the header never gets wider and anything added has to be paid for out of
-   the spacing. 28 -> 22 bought the third booking button; 22 -> 20 bought
-   "Articles", which is a wider word than the "FAQs" it replaced. */
-.nav{height:74px;display:flex;align-items:center;gap:20px}
+/* The header spans the window; the page below it does not.
+   .wrap caps everything at 1180px, which is right for reading and wrong for a
+   navigation bar: at 1600px it left 226px empty on each side while the row
+   inside was so tight it had been trimmed twice to fit. The wordmark now sits
+   near the left edge and the booking buttons near the right, which is where
+   the eye looks for them, and the row has room again.
+   Capped at 1760 all the same. On an ultrawide monitor a truly edge-to-edge
+   header puts half a metre between the clinic's name and its buttons, and the
+   two stop reading as one object. */
+.nav{height:74px;display:flex;align-items:center;gap:20px;
+  max-width:1760px;padding-left:24px;padding-right:24px}
 .logo{display:flex;align-items:center;gap:11px;color:var(--green);margin-right:auto}
 /* the serif the brand's lockup is drawn in, rather than the interface sans */
 .logo-text{font-family:var(--serif);font-weight:600;font-size:20px;
@@ -383,9 +389,22 @@ footer a:hover{color:#fff}
 .nav-cta{display:flex;align-items:center;gap:9px}
 .nav-cta .btn{padding:10px 12px;font-size:13.5px}
 .nav-links a{white-space:nowrap}
+/* Above 1360px there is width to spare, so the gutter opens out and the row
+   stops being squeezed. Below it the tight values stay: between 1200 and 1360
+   the full row only just fits, and a 40px gutter there pushed it 58px over.
+   The brand reaching the edge is worth having where there is edge to reach. */
+@media (min-width:1360px){
+  .nav{gap:26px;padding-left:40px;padding-right:40px}
+  .nav-links{gap:17px}
+  .nav-cta .btn{padding:10px 15px}
+}
+
 /* .98 rather than 1199: an emulated or scaled viewport can sit on a fraction
    of a pixel, and a whole-number max-width misses it. */
 @media (max-width:1199.98px){
+  /* back to the page's own gutter once the row collapses to a burger: the
+     wide header only earns its keep while there are links in it */
+  .nav{padding-left:24px;padding-right:24px}
   .nav-links,.nav .btn{display:none}
   .burger{display:block}
   .mobile-menu{max-height:calc(100dvh - 74px);overflow-y:auto;overscroll-behavior:contain}
