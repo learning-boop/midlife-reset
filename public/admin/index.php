@@ -28,7 +28,7 @@ if (!is_logged_in()) {
             // password, and only to a path on this site — an open redirect
             // here would be a gift to a phishing page.
             $next = (string) ($_GET['next'] ?? '/admin/');
-            if ($next === '' || $next[0] !== '/' || str_starts_with($next, '//')) {
+            if ($next === '' || $next[0] !== '/' || substr($next, 0, 2) === '//') {
                 $next = '/admin/';
             }
             header('Location: ' . $next);

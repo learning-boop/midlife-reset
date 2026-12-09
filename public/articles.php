@@ -98,7 +98,7 @@ function render_article(string $slug): void
     $title = $post['meta_title'] !== '' ? $post['meta_title'] : $post['title'] . ' | Kaya Reset Clinic';
     $description = $post['meta_description'] !== '' ? $post['meta_description'] : $post['excerpt'];
     $image = $post['image'] !== ''
-        ? (str_starts_with($post['image'], 'http') ? $post['image'] : site_url() . $post['image'])
+        ? (substr($post['image'], 0, 4) === 'http' ? $post['image'] : site_url() . $post['image'])
         : site_url() . '/images/dr-sarika-seated.jpg';
 
     /**

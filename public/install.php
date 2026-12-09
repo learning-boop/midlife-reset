@@ -8,14 +8,18 @@
  * account yet, so there is nothing to log in with, and a setup page anyone
  * could open is a setup page anyone could use.
  *
+ * It sits at the web root rather than in inc/ because inc/ is blocked by
+ * .htaccess — everything in there is a shared include that no browser should
+ * ever fetch, and this is the one file in the set that is actually a page.
+ *
  * DELETE THIS FILE once the site is running. The guard is a lock on a door
  * that does not need to exist after today.
  */
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/boot.php';
-require_once __DIR__ . '/html.php';
+require_once __DIR__ . '/inc/boot.php';
+require_once __DIR__ . '/inc/html.php';
 
 $config = kaya_config();
 $key = (string) ($config['setup_key'] ?? '');
