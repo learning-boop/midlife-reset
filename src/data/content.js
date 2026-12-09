@@ -92,14 +92,14 @@ export const nav = [
   { label: 'Longevity', href: '/longevity' },
   { label: 'Dr Sarika', href: '/about' },
   { label: 'Fees', href: '/fees' },
-  { label: 'FAQs', href: '/#faq' },
-  // In the burger menu and the footer, but not the desktop row. That row
-  // is full: the wrap caps at 1180px however wide the screen, "Articles"
-  // needs 66px and there are 24px spare, and "Home" has already been
-  // dropped once to make room for the Face-to-face button. Putting it in
-  // the desktop nav means taking something else out — a decision about
-  // the site, not about fitting, so it is not made quietly here.
-  { label: 'Articles', href: '/articles', burgerOnly: true },
+  // The desktop row holds six items and no more: the wrap caps at 1180px
+  // however wide the screen, so there is no width to grow into. Articles has
+  // the place FAQs held, asked for directly — the FAQ is a section of the
+  // home page rather than a page of its own, while the articles are the part
+  // of the site that will keep growing. Both still appear in the burger menu
+  // and the footer, so nothing is lost on a phone or at the foot of a page.
+  { label: 'FAQs', href: '/#faq', burgerOnly: true },
+  { label: 'Articles', href: '/articles' },
 ]
 
 export const hero = {
