@@ -1,0 +1,132 @@
+<?php
+/**
+ * The page shell for everything PHP renders.
+ *
+ * The header and footer are not written here. They are lifted from the built
+ * React site at build time into inc/chrome.php, so the blog carries the same
+ * navigation as the rest of the site and cannot drift out of step when the
+ * menu changes. The stylesheet is taken from there too — its name carries a
+ * content hash that changes with every build.
+ *
+ * The React bundle is deliberately NOT loaded on these pages. It would mount
+ * the single-page app into #root, find no route matching /articles, and
+ * redirect the reader to the home page. The small script at the foot is the
+ * one piece of the app these pages need: the mobile menu.
+ */
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/html.php';
+
+function chrome(): array
+{
+    static $c = null;
+    if ($c === null) {
+        $file = __DIR__ . '/chrome.php';
+        $c = is_file($file) ? require $file : ['css' => '', 'header' => '', 'footer' => ''];
+    }
+    return $c;
+}
+
+function site_url(): string
+{
+    $c = kaya_config();
+    return rtrim((string) ($c['site_url'] ?? 'https://kayaresetclinic.co.uk'), '/');
+}
+
+/**
+ * @param array    $o   title, description, canonical, image, type, jsonld, noindex
+ * @param callable $body echoes the page content
+ */
+function render_page(array $o, callable $body): void
+{
+    $chrome = chrome();
+    $title = (string) ($o['title'] ?? 'Kaya Reset Clinic');
+    $desc = (string) ($o['description'] ?? '');
+    $canonical = (string) ($o['canonical'] ?? '');
+    $image = (string) ($o['image'] ?? site_url() . '/images/dr-sarika-seated.jpg');
+
+    header('Content-Type: text/html; charset=utf-8');
+    ?>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($title) ?></title>
+<?php if ($desc !== ''): ?>
+<meta name="description" content="<?= e($desc) ?>">
+<?php endif; ?>
+<?php if (!empty($o['noindex'])): ?>
+<meta name="robots" content="noindex, nofollow">
+<?php elseif ($canonical !== ''): ?>
+<link rel="canonical" href="<?= e($canonical) ?>">
+<?php endif; ?>
+<link rel="icon" type="image/png" href="/favicon.png">
+<?php if ($chrome['css'] !== ''): ?>
+<link rel="stylesheet" href="<?= e($chrome['css']) ?>">
+<?php endif; ?>
+<meta property="og:site_name" content="Kaya Reset Clinic">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="<?= e($o['type'] ?? 'website') ?>">
+<meta property="og:title" content="<?= e($title) ?>">
+<meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:image" content="<?= e($image) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= e($title) ?>">
+<meta name="twitter:description" content="<?= e($desc) ?>">
+<meta name="twitter:image" content="<?= e($image) ?>">
+<?php if (!empty($o['jsonld'])): ?>
+<script type="application/ld+json"><?= json_encode(
+    $o['jsonld'],
+    JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
+) ?></script>
+<?php endif; ?>
+</head>
+<body>
+<div id="root">
+<?= $chrome['header'] ?>
+<main>
+<?php $body(); ?>
+</main>
+<?= $chrome['footer'] ?>
+</div>
+<script>
+/* The burger menu. On the React pages this is a component; here it is the
+   only behaviour the page needs, so it is eight lines rather than a bundle. */
+(function () {
+  var b = document.querySelector('.burger');
+  var m = document.querySelector('.mobile-menu');
+  if (!b || !m) return;
+  b.addEventListener('click', function () {
+    var open = m.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>
+    <?php
+}
+
+/** A 404 that looks like the site rather than like Apache. */
+function render_404(string $message = 'That page does not exist.'): void
+{
+    http_response_code(404);
+    render_page(
+        ['title' => 'Not found | Kaya Reset Clinic', 'noindex' => true],
+        function () use ($message) {
+            ?>
+            <section class="legal">
+              <div class="wrap">
+                <h1>Not found</h1>
+                <p class="lede"><?= e($message) ?></p>
+                <p><a class="btn btn-plum" href="/">Back to the home page</a></p>
+              </div>
+            </section>
+            <?php
+        }
+    );
+    exit;
+}

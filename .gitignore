@@ -30,3 +30,6 @@ Thumbs.db
 
 # Vercel
 .vercel/
+# The live database credentials and admin password hash. This file belongs
+# OUTSIDE public_html on the server and must never be committed.
+kaya-config.php

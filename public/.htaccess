@@ -28,6 +28,13 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # The blog is server-rendered by PHP, so these two addresses go to it
+  # rather than to the React app. They sit above the prerendered-page rule
+  # because /articles has no articles.html behind it and never will: the
+  # articles live in the database, not in the build.
+  RewriteRule ^articles/?$ /articles.php [L]
+  RewriteRule ^articles/([A-Za-z0-9-]+)/?$ /articles.php?slug=$1 [L,QSA]
+
   # The build writes a finished page for every route — menopause.html and the
   # rest — so that anything which does not run JavaScript still gets that
   # page's own title, description, canonical and link-preview tags instead of
@@ -71,3 +78,22 @@
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
 </IfModule>
+
+# inc/ holds the code the pages share — the database layer, the sanitiser, the
+# generated header and footer. None of it is a page. If PHP ever stops running
+# (a failed upgrade, a bad handler) a request for one of these would otherwise
+# return its source, and the source names the configuration file.
+<IfModule mod_authz_core.c>
+  <Directory "inc">
+    Require all denied
+  </Directory>
+</IfModule>
+RedirectMatch 404 ^/inc/
+
+# The configuration lives outside public_html, but belt and braces: never
+# serve a file by that name even if one is copied in by mistake.
+<FilesMatch "^kaya-config\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>

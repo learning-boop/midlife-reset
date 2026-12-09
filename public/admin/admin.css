@@ -1,0 +1,83 @@
+/* The admin is not the website. It borrows the clinic's colours so it does not
+   feel like a different product, but it is laid out for getting work done:
+   wide, plain, and quick to scan. */
+
+:root{
+  --ink:#1b1b1b; --muted:#5d6560; --line:#e2ded7; --paper:#fbfaf8; --white:#fff;
+  --green:#1f3d33; --green-mid:#2d564a; --sage:#8c9b75; --plum:#8d2b55;
+  --terracotta:#c16a4b; --sand:#f3f0ea; --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.bar{background:var(--green);color:#fff;padding:14px 0}
+.bar .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.bar a{color:#fff}
+.bar strong{font-weight:600;letter-spacing:.01em}
+.bar .sub{color:#9FB3AA;font-size:13.5px}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+main{padding:28px 0 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:28px 0 10px}
+.lede{color:var(--muted);margin:0 0 22px}
+
+.card{background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px}
+
+label{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:18px 0 6px}
+input[type=text],input[type=password],input[type=url],input[type=datetime-local],
+textarea,select{width:100%;padding:11px 13px;font:inherit;font-size:15.5px;
+  border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--plum);border-color:transparent}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+/* the character counters: green while there is room, terracotta once over */
+.count{font-variant-numeric:tabular-nums}
+.count.over{color:var(--terracotta);font-weight:600}
+
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 22px;
+  font:inherit;font-size:15px;cursor:pointer;background:var(--plum);color:#fff}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn-ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn-danger{background:transparent;color:#a33;border:1px solid #e3c4c4}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.row .spacer{margin-left:auto}
+
+table{width:100%;border-collapse:collapse;background:var(--white);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px}
+th{background:var(--sand);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td.actions{text-align:right;white-space:nowrap}
+
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.tag.live{background:#e8f3ec;color:#2f6b4f}
+.tag.draft{background:var(--sand);color:var(--muted)}
+
+.note{padding:12px 15px;border-radius:8px;margin:0 0 18px;font-size:15px}
+.note.ok{background:#e8f3ec;border-left:3px solid #2f6b4f}
+.note.bad{background:#fbeaea;border-left:3px solid #a33}
+
+.login{max-width:400px;margin:70px auto}
+.empty{color:var(--muted);padding:30px;text-align:center;background:var(--white);
+  border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* Quill: make the writing area tall enough to think in, and match the type
+   to the site so what she sees is close to what readers get. */
+#editor{background:var(--white);min-height:460px;font-size:16.5px;line-height:1.6}
+.ql-toolbar.ql-snow,.ql-container.ql-snow{border-color:var(--line)}
+.ql-toolbar.ql-snow{border-radius:8px 8px 0 0;background:var(--sand)}
+.ql-container.ql-snow{border-radius:0 0 8px 8px}
+.ql-editor h2{font-size:24px} .ql-editor h3{font-size:20px}
+
+@media (max-width:700px){
+  .bar .wrap{flex-wrap:wrap;gap:8px}
+  th.hide-sm,td.hide-sm{display:none}
+  .row .spacer{margin-left:0;width:100%}
+}

@@ -1,0 +1,147 @@
+<?php
+/**
+ * Sign in, then the list of articles.
+ *
+ * One page for both because they are the same door: signed out it is a login
+ * form, signed in it is the list.
+ */
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../inc/auth.php';
+require_once __DIR__ . '/../inc/html.php';
+require_once __DIR__ . '/../inc/admin-ui.php';
+require_once __DIR__ . '/../inc/posts.php';
+
+kaya_session();
+
+/* ── signing in ──────────────────────────────────────────────────────── */
+if (!is_logged_in()) {
+    $error = '';
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+        check_csrf();
+        $wait = lockout_remaining();
+        if ($wait > 0) {
+            $error = 'Too many attempts. Try again in ' . ceil($wait / 60) . ' minutes.';
+        } elseif (attempt_login((string) ($_POST['password'] ?? ''))) {
+            // Redirect rather than render, so a refresh does not repost the
+            // password, and only to a path on this site — an open redirect
+            // here would be a gift to a phishing page.
+            $next = (string) ($_GET['next'] ?? '/admin/');
+            if ($next === '' || $next[0] !== '/' || str_starts_with($next, '//')) {
+                $next = '/admin/';
+            }
+            header('Location: ' . $next);
+            exit;
+        } else {
+            $error = 'That password is not right.';
+        }
+    }
+
+    admin_head('Sign in');
+    admin_bar(false);
+    ?>
+    <main>
+      <div class="wrap">
+        <div class="card login">
+          <h1>Sign in</h1>
+          <p class="lede">To write and publish articles.</p>
+          <?php if ($error !== ''): ?>
+            <p class="note bad"><?= e($error) ?></p>
+          <?php endif; ?>
+          <form method="post">
+            <?= csrf_field() ?>
+            <label for="pw">Password</label>
+            <input type="password" id="pw" name="password" required autofocus
+                   autocomplete="current-password">
+            <div class="row"><button class="btn" type="submit">Sign in</button></div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <?php
+    admin_foot();
+    exit;
+}
+
+/* ── the list ────────────────────────────────────────────────────────── */
+require_login();
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') === 'delete') {
+    check_csrf();
+    $id = (int) ($_POST['id'] ?? 0);
+    if ($id > 0) {
+        delete_post($id);
+        flash('That article has been deleted.');
+    }
+    header('Location: /admin/');
+    exit;
+}
+
+$posts = all_posts();
+$live = 0;
+foreach ($posts as $p) {
+    if ($p['status'] === 'published') {
+        $live++;
+    }
+}
+
+admin_head('Articles');
+admin_bar();
+?>
+<main>
+  <div class="wrap">
+    <h1>Articles</h1>
+    <p class="lede">
+      <?= count($posts) ?> in all · <?= $live ?> published.
+      Each published article is added to the sitemap automatically.
+    </p>
+    <?php show_flash(); ?>
+
+    <div class="row" style="margin-top:0">
+      <a class="btn" href="/admin/edit.php">Write a new article</a>
+    </div>
+
+    <?php if (!$posts): ?>
+      <p class="empty" style="margin-top:22px">
+        Nothing written yet. The first article is the hardest; after that it is a habit.
+      </p>
+    <?php else: ?>
+      <table style="margin-top:22px">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th class="hide-sm">Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($posts as $p): ?>
+            <tr>
+              <td>
+                <a href="/admin/edit.php?id=<?= (int) $p['id'] ?>"><?= e($p['title']) ?></a>
+                <div class="hint">/articles/<?= e($p['slug']) ?></div>
+              </td>
+              <td>
+                <span class="tag <?= $p['status'] === 'published' ? 'live' : 'draft' ?>">
+                  <?= $p['status'] === 'published' ? 'Published' : 'Draft' ?>
+                </span>
+              </td>
+              <td class="hide-sm">
+                <?= e(pretty_date((string) ($p['published_at'] ?: $p['updated_at']))) ?>
+              </td>
+              <td class="actions">
+                <?php if ($p['status'] === 'published'): ?>
+                  <a href="/articles/<?= e($p['slug']) ?>" target="_blank" rel="noopener">View</a> ·
+                <?php endif; ?>
+                <a href="/admin/edit.php?id=<?= (int) $p['id'] ?>">Edit</a>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    <?php endif; ?>
+  </div>
+</main>
+<?php admin_foot(); ?>

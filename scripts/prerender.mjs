@@ -35,7 +35,7 @@
 import { createServer } from 'node:http'
 import { spawn } from 'node:child_process'
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
+import { existsSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, extname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 
@@ -144,6 +144,58 @@ function check(html, route) {
   return title
 }
 
+/**
+ * The blog is rendered by PHP, but it has to look like the rest of the site —
+ * same header, same footer, same stylesheet. Rather than keeping a second copy
+ * of that markup by hand, which drifts the first time the navigation changes,
+ * it is lifted out of the page Chrome has just rendered and written as a PHP
+ * file the blog includes.
+ *
+ * The stylesheet matters as much as the markup: its name carries a content
+ * hash that changes with every build, so a hard-coded link would 404 the day
+ * after any change to the CSS.
+ *
+ * The script tag is deliberately not carried across. Loading the React bundle
+ * on a blog page would mount the app into #root, find no route for /articles
+ * and send the reader to the home page.
+ */
+function writeChrome(html) {
+  const css = (html.match(/<link[^>]+rel="stylesheet"[^>]*href="([^"]+)"/) || [])[1] || ''
+  const header = (html.match(/<header[\s\S]*?<\/header>/) || [])[0] || ''
+  const footer = (html.match(/<footer[\s\S]*?<\/footer>/) || [])[0] || ''
+  const menu = (html.match(/<div class="mobile-menu[\s\S]*?<\/div>\s*<\/header>/) || [])[0]
+
+  if (!css || !header || !footer) {
+    throw new Error(
+      `chrome.php: could not find ${!css ? 'the stylesheet' : !header ? 'the header' : 'the footer'} ` +
+      'in the rendered home page. The blog would be published without the site around it.'
+    )
+  }
+
+  const php = [
+    '<?php',
+    '/**',
+    ' * GENERATED — do not edit.',
+    ' *',
+    ' * Written by scripts/prerender.mjs from the rendered home page on every',
+    ' * build, so the blog carries the same header, footer and stylesheet as the',
+    ' * rest of the site and cannot fall out of step with it. Edit the React',
+    ' * components instead and build again.',
+    ' */',
+    'return [',
+    `    'css' => ${JSON.stringify(css)},`,
+    `    'header' => ${JSON.stringify(header)},`,
+    `    'footer' => ${JSON.stringify(footer)},`,
+    '];',
+    '',
+  ].join('\n')
+
+  const dir = resolve(DIST, 'inc')
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
+  writeFileSync(resolve(dir, 'chrome.php'), php, 'utf8')
+  return { cssName: css.split('/').pop(), headerKb: Math.round(header.length / 1024), hasMenu: !!menu }
+}
+
 async function main() {
   if (!CHROME) throw new Error('No Chrome found; cannot prerender.')
   if (!existsSync(resolve(DIST, 'index.html'))) throw new Error('No dist/index.html; run vite build first.')
@@ -151,6 +203,7 @@ async function main() {
   const profileDir = await mkdtemp(join(tmpdir(), 'krc-prerender-'))
   const { server, port } = await serve()
   const pages = []
+  let chromeInfo = null
 
   try {
     for (const route of ROUTES) {
@@ -158,6 +211,8 @@ async function main() {
       const title = check(html, route)
       const name = route === '/' ? 'index.html' : `${route.slice(1)}.html`
       await writeFile(resolve(DIST, name), html, 'utf8')
+      // The home page is the one the blog borrows its furniture from.
+      if (route === '/') chromeInfo = writeChrome(html)
       pages.push({ route, name, title, kb: Math.round(html.length / 1024) })
     }
   } finally {
@@ -165,6 +220,10 @@ async function main() {
     await rm(profileDir, { recursive: true, force: true }).catch(() => {})
   }
 
+  if (chromeInfo) {
+    console.log(`
+blog chrome: inc/chrome.php  (header + footer + ${chromeInfo.cssName})`)
+  }
   const w = Math.max(...pages.map((p) => p.name.length))
   console.log('\nprerendered:')
   for (const p of pages) {
