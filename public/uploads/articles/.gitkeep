@@ -1,0 +1,3 @@
+Pictures uploaded from the article editor land here.
+Kept in the repository so the folder exists in the build; the pictures
+themselves are not committed — see .gitignore.

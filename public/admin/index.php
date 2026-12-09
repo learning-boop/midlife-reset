@@ -43,7 +43,9 @@ if (!is_logged_in()) {
     ?>
     <main>
       <div class="wrap">
-        <div class="card login">
+        <div class="panel login">
+          <div class="panel-head"><h2>Kaya Reset Clinic</h2></div>
+          <div class="panel-body">
           <h1>Sign in</h1>
           <p class="lede">To write and publish articles.</p>
           <?php if ($error !== ''): ?>
@@ -54,8 +56,9 @@ if (!is_logged_in()) {
             <label for="pw">Password</label>
             <input type="password" id="pw" name="password" required autofocus
                    autocomplete="current-password">
-            <div class="row"><button class="btn" type="submit">Sign in</button></div>
+            <div class="row" style="margin-top:18px"><button class="btn" type="submit">Sign in</button></div>
           </form>
+          </div>
         </div>
       </div>
     </main>
@@ -98,16 +101,20 @@ admin_bar();
     </p>
     <?php show_flash(); ?>
 
-    <div class="row" style="margin-top:0">
+    <div class="row" style="margin:0 0 18px">
       <a class="btn" href="/admin/edit.php">Write a new article</a>
     </div>
 
     <?php if (!$posts): ?>
-      <p class="empty" style="margin-top:22px">
-        Nothing written yet. The first article is the hardest; after that it is a habit.
-      </p>
+      <div class="panel">
+        <p class="empty">
+          Nothing written yet. The first article is the hardest; after that it is a habit.
+        </p>
+      </div>
     <?php else: ?>
-      <table style="margin-top:22px">
+      <div class="panel">
+      <div class="panel-head"><h2>All articles</h2><span class="aside">newest first</span></div>
+      <table>
         <thead>
           <tr>
             <th>Title</th>
@@ -131,7 +138,7 @@ admin_bar();
               <td class="hide-sm">
                 <?= e(pretty_date((string) ($p['published_at'] ?: $p['updated_at']))) ?>
               </td>
-              <td class="actions">
+              <td class="actions-cell">
                 <?php if ($p['status'] === 'published'): ?>
                   <a href="/articles/<?= e($p['slug']) ?>" target="_blank" rel="noopener">View</a> ·
                 <?php endif; ?>
@@ -141,6 +148,7 @@ admin_bar();
           <?php endforeach; ?>
         </tbody>
       </table>
+      </div>
     <?php endif; ?>
   </div>
 </main>

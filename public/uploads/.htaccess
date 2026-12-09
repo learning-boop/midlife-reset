@@ -1,0 +1,23 @@
+# Nothing in here is ever code.
+#
+# This folder takes files from a browser. Even with the upload checking that
+# the bytes really are an image and issuing its own filename, a folder that
+# receives files and can execute them is one mistake away from being a shell.
+# So execution is refused outright, by every mechanism the host might honour.
+
+# cPanel/LiteSpeed and Apache: stop the PHP handler running here.
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .cgi .pl .py .shtml
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .cgi .pl .py .shtml
+AddType text/plain .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .cgi .pl .py
+
+# And refuse to serve anything that is not a picture, whatever lands here.
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(?i:php|phtml|php[3-8]|phps|cgi|pl|py|sh|shtml|htaccess|htpasswd)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+Options -ExecCGI -Indexes
