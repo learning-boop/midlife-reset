@@ -86,7 +86,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
    containing block is the padding box, which padding would not shrink. */
 footer .logo-mark{background:var(--sand);border-radius:50%;
   border:4px solid var(--sand);box-sizing:border-box}
-.nav-links{display:flex;gap:13px;font-size:14.5px;color:var(--ink)}
+/* 600, not 400: at 14.5px the links read as faint beside the buttons, and
+   the navigation is the one thing on the page that should never be work to
+   read. 600 is the top of the weight range the DM Sans file carries, so it
+   costs no extra download. */
+.nav-links{display:flex;gap:20px;font-size:14.5px;color:var(--ink);font-weight:600}
 .nav-links a:hover{color:var(--plum)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;height:2px;background:var(--green);margin:6px 8px}
@@ -395,8 +399,18 @@ footer a:hover{color:#fff}
    The brand reaching the edge is worth having where there is edge to reach. */
 @media (min-width:1360px){
   .nav{gap:26px;padding-left:40px;padding-right:40px}
-  .nav-links{gap:17px}
+  .nav-links{gap:24px}
   .nav-cta .btn{padding:10px 15px}
+}
+
+/* Below 1360 the booking button gives up its long label so the links can keep
+   their weight and their spacing. The short one is hidden by default and the
+   long one hidden here, so only ever one is in the document for a screen
+   reader to announce. */
+.nav-cta .lbl-tight{display:none}
+@media (max-width:1359.98px){
+  .nav-cta .lbl-full{display:none}
+  .nav-cta .lbl-tight{display:inline}
 }
 
 /* .98 rather than 1199: an emulated or scaled viewport can sit on a fraction

@@ -50,7 +50,14 @@ export default function Header() {
             holds them, and the free call for anyone still deciding. All three
             leave for another site, which is why all three are BookLinks. */}
         <div className="nav-cta">
-          <BookLink href={site.appointmentUrl} className="btn btn-ghost">Virtual consultation</BookLink>
+          {/* Both lengths, one hidden by width — the same trick the sticky
+              bar uses. Below 1360px the row has no spare width at all, and
+              the nav labels being readable matters more than this button
+              spelling itself out. */}
+          <BookLink href={site.appointmentUrl} className="btn btn-ghost">
+            <span className="lbl-full">Virtual consultation</span>
+            <span className="lbl-tight">Virtual</span>
+          </BookLink>
           <BookLink href={site.clinicUrl} className="btn btn-ghost" title={site.ctaFaceToFaceTitle}>
             {site.ctaFaceToFace}
           </BookLink>
