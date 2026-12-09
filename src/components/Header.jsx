@@ -40,7 +40,7 @@ export default function Header() {
             is capped at 1180px, so no screen is wide enough to hold all of
             Home, seven links and three buttons. */}
         <nav className="nav-links">
-          {nav.filter((n) => n.href !== '/#top').map((n) => (
+          {nav.filter((n) => n.href !== '/#top' && !n.burgerOnly).map((n) => (
             <SiteLink key={n.label} href={n.href}>
               {n.label}
             </SiteLink>

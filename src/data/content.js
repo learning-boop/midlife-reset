@@ -93,6 +93,13 @@ export const nav = [
   { label: 'Dr Sarika', href: '/about' },
   { label: 'Fees', href: '/fees' },
   { label: 'FAQs', href: '/#faq' },
+  // In the burger menu and the footer, but not the desktop row. That row
+  // is full: the wrap caps at 1180px however wide the screen, "Articles"
+  // needs 66px and there are 24px spare, and "Home" has already been
+  // dropped once to make room for the Face-to-face button. Putting it in
+  // the desktop nav means taking something else out — a decision about
+  // the site, not about fitting, so it is not made quietly here.
+  { label: 'Articles', href: '/articles', burgerOnly: true },
 ]
 
 export const hero = {
@@ -668,6 +675,7 @@ export const footer = {
       ['Dr Sarika', '/about'],
     ]],
     ['Practical', [
+      ['Articles', '/articles'],
       ['Fees', '/fees'],
       ['How it works', '/#journey'],
       ['FAQs', '/#faq'],

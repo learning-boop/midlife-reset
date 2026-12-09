@@ -36,6 +36,17 @@ function kaya_config(): array
         $file = $dir . '/kaya-config.php';
         if (is_file($file)) {
             $config = require $file;
+            // Trim the values that name things. A configuration file is typed
+            // by hand, often in a web editor, and a space that slipped in
+            // before a user name is invisible in the file and fatal at the
+            // database: MySQL refuses ' kayarestclinic_user' as a different
+            // user entirely, and says only "access denied". The password is
+            // deliberately left alone — a space can be part of one.
+            foreach (['db_host', 'db_name', 'db_user', 'site_url', 'admin_hash', 'setup_key'] as $k) {
+                if (isset($config[$k]) && is_string($config[$k])) {
+                    $config[$k] = trim($config[$k]);
+                }
+            }
             return $config;
         }
     }
