@@ -74,18 +74,37 @@ function ensure_admin_account(): ?string
     return null;
 }
 
+/**
+ * Both lookups tolerate the table not being there.
+ *
+ * It can happen: a session outlives the database it was made against, which
+ * is ordinary when a site is restored from a backup or moved between hosts.
+ * Left to throw, the page answers 500 and the person cannot even reach the
+ * login screen to fix it. Treating it as "no such account" sends them there
+ * instead, which is both true and recoverable.
+ */
 function admin_by_email(string $email): ?array
 {
-    $st = db()->prepare('SELECT * FROM admin_users WHERE email = :e LIMIT 1');
-    $st->execute([':e' => strtolower(trim($email))]);
-    return $st->fetch() ?: null;
+    try {
+        $st = db()->prepare('SELECT * FROM admin_users WHERE email = :e LIMIT 1');
+        $st->execute([':e' => strtolower(trim($email))]);
+        return $st->fetch() ?: null;
+    } catch (PDOException $e) {
+        error_log('kaya account: lookup by email failed: ' . $e->getMessage());
+        return null;
+    }
 }
 
 function admin_by_id(int $id): ?array
 {
-    $st = db()->prepare('SELECT * FROM admin_users WHERE id = :id LIMIT 1');
-    $st->execute([':id' => $id]);
-    return $st->fetch() ?: null;
+    try {
+        $st = db()->prepare('SELECT * FROM admin_users WHERE id = :id LIMIT 1');
+        $st->execute([':id' => $id]);
+        return $st->fetch() ?: null;
+    } catch (PDOException $e) {
+        error_log('kaya account: lookup by id failed: ' . $e->getMessage());
+        return null;
+    }
 }
 
 /** The signed-in account, or null. */

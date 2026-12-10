@@ -121,6 +121,39 @@ td a:hover{text-decoration:underline}
 
 .login{max-width:420px;margin:66px auto}
 
+/* ── signing in ─────────────────────────────────────────────────────────
+   Its own screen rather than a panel dropped into the dashboard: there is no
+   navigation to show yet and nothing else to do here, so the page is one card
+   on an empty field, centred, with the clinic's mark on it. The green wash
+   behind it is the site's own colour, so the door looks like it belongs to
+   the building. */
+/* A column rather than a grid: the card and the line beneath it are two
+   items, and place-items centres each one inside its own row rather than
+   centring the pair — which left the card sitting high with the footer
+   stranded below it. */
+.signin{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:28px 20px;
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(31,61,51,.10), transparent 70%),
+    radial-gradient(45% 40% at 85% 100%, rgba(193,106,75,.07), transparent 72%),
+    var(--paper)}
+.signin-card{width:100%;max-width:400px;background:var(--white);
+  border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px 28px;
+  box-shadow:0 10px 30px rgba(31,61,51,.08),0 1px 2px rgba(31,61,51,.06)}
+.signin-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;
+  padding-bottom:20px;border-bottom:1px solid var(--line)}
+.signin-brand img{display:block;flex:none}
+.signin-name{font-family:Georgia,"Times New Roman",serif;font-size:21px;
+  font-weight:600;color:var(--green);letter-spacing:.005em;line-height:1.2}
+.signin-name em{font-style:italic;color:var(--terracotta)}
+.signin-sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);margin-top:3px}
+.signin-card label:first-of-type{margin-top:0}
+/* full width, because it is the only thing to do on this page */
+.signin-go{width:100%;margin-top:22px;padding:12px 20px;font-size:15px}
+.signin-foot{margin:20px 0 0;font-size:13px;color:var(--faint);text-align:center}
+.signin-foot a{color:var(--faint)}
+
 /* ── the account page ───────────────────────────────────────────────── */
 .account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
   align-items:start}

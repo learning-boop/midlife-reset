@@ -46,41 +46,44 @@ if (!is_logged_in()) {
     }
 
     admin_head('Sign in');
-    admin_bar(false);
     ?>
-    <main>
-      <div class="wrap">
-        <div class="panel login">
-          <div class="panel-head"><h2>Kaya Reset Clinic</h2></div>
-          <div class="panel-body">
-            <p class="lede" style="margin-bottom:18px">Sign in to write and publish articles.</p>
-
-            <?php if ($setupProblem): ?>
-              <p class="note bad"><?= e($setupProblem) ?></p>
-            <?php elseif ($error !== ''): ?>
-              <p class="note bad"><?= e($error) ?></p>
-            <?php endif; ?>
-
-            <?php if (!$setupProblem): ?>
-            <form method="post">
-              <?= csrf_field() ?>
-              <label for="em">Email address</label>
-              <input type="email" id="em" name="email" required autofocus
-                     autocomplete="username" value="<?= e((string) ($_POST['email'] ?? '')) ?>">
-
-              <label for="pw">Password</label>
-              <input type="password" id="pw" name="password" required
-                     autocomplete="current-password">
-
-              <div class="row" style="margin-top:20px">
-                <button class="btn" type="submit">Sign in</button>
-              </div>
-            </form>
-            <?php endif; ?>
+    <div class="signin">
+      <div class="signin-card">
+        <div class="signin-brand">
+          <img src="/logo-mark.png" alt="" width="44" height="44">
+          <div>
+            <div class="signin-name">Kaya <em>Reset</em> Clinic</div>
+            <div class="signin-sub">Articles</div>
           </div>
         </div>
+
+        <?php if ($setupProblem): ?>
+          <p class="note bad"><?= e($setupProblem) ?></p>
+        <?php elseif ($error !== ''): ?>
+          <p class="note bad"><?= e($error) ?></p>
+        <?php endif; ?>
+
+        <?php if (!$setupProblem): ?>
+        <form method="post">
+          <?= csrf_field() ?>
+          <label for="em">Email address</label>
+          <input type="email" id="em" name="email" required autofocus
+                 autocomplete="username" placeholder="you@kayaresetclinic.co.uk"
+                 value="<?= e((string) ($_POST['email'] ?? '')) ?>">
+
+          <label for="pw">Password</label>
+          <input type="password" id="pw" name="password" required
+                 autocomplete="current-password">
+
+          <button class="btn signin-go" type="submit">Sign in</button>
+        </form>
+        <?php endif; ?>
       </div>
-    </main>
+
+      <p class="signin-foot">
+        <a href="/" target="_blank" rel="noopener">kayaresetclinic.co.uk</a>
+      </p>
+    </div>
     <?php
     admin_foot();
     exit;

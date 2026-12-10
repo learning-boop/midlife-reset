@@ -26,7 +26,17 @@ function admin_head(string $title, bool $withEditor = false): void
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&display=swap">
-<link rel="stylesheet" href="/admin/admin.css">
+<?php
+// The site's own CSS carries a content hash in its filename, so it can be
+// cached for a year. This one does not: it is always /admin/admin.css, and
+// the same .htaccess rule was telling browsers to keep it for a year and
+// treat it as immutable — so an edit to it never reached anyone who had
+// already loaded the page. The file's own modification time is appended as a
+// version, which changes whenever the file does and never otherwise.
+$cssFile = dirname(__DIR__) . '/admin/admin.css';
+$cssVer = is_file($cssFile) ? filemtime($cssFile) : time();
+?>
+<link rel="stylesheet" href="/admin/admin.css?v=<?= $cssVer ?>">
 <?php if ($withEditor): ?>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
 <?php endif; ?>

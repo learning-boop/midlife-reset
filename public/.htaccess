@@ -73,6 +73,17 @@
   <FilesMatch "\.(css|js|jpg|jpeg|png|webp|svg|mp4|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+
+  # The rule above is safe only because Vite puts a content hash in every
+  # asset filename: a changed file is a new name, so a year-long immutable
+  # cache can never serve a stale one. The admin's stylesheet is always
+  # /admin/admin.css, so that promise is false for it — an edit would never
+  # reach a browser that had already loaded the page. Admin files are
+  # revalidated instead; there is one person using them and nothing to gain
+  # by caching them hard.
+  <If "%{REQUEST_URI} =~ m#^/admin/#">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </If>
 </IfModule>
 
 <IfModule mod_deflate.c>

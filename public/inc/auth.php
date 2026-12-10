@@ -20,6 +20,11 @@ function require_login(): void
         // unattended laptop than Dr Sarika still working.
         if (time() - (int) ($_SESSION['seen'] ?? 0) > 8 * 3600) {
             logout();
+        } elseif (current_admin() === null) {
+            // The account behind this session is gone — a restored database,
+            // a moved host, a deleted row. End the session rather than carry
+            // a signed-in state that no longer refers to anybody.
+            logout();
         } else {
             $_SESSION['seen'] = time();
             return;
