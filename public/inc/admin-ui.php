@@ -35,7 +35,7 @@ function admin_head(string $title, bool $withEditor = false): void
     <?php
 }
 
-function admin_bar(bool $loggedIn = true): void
+function admin_bar(bool $loggedIn = true, string $here = ''): void
 {
     ?>
 <div class="bar">
@@ -45,11 +45,14 @@ function admin_bar(bool $loggedIn = true): void
       <span class="sub">— articles</span>
     </div>
     <?php if ($loggedIn): ?>
-      <div>
+      <nav>
+        <a href="/admin/"<?= $here === 'articles' ? ' class="on"' : '' ?>>Articles</a>
+        <a href="/admin/account.php"<?= $here === 'account' ? ' class="on"' : '' ?>>Account</a>
         <a href="/articles" target="_blank" rel="noopener">View the blog</a>
-        &nbsp;·&nbsp;
-        <a href="/admin/logout.php">Sign out</a>
-      </div>
+        <?php $me = function_exists('current_admin') ? current_admin() : null; ?>
+        <?php if ($me): ?><span class="who" title="Signed in as"><?= e((string) $me['email']) ?></span><?php endif; ?>
+        <a href="/admin/logout.php" class="out">Sign out</a>
+      </nav>
     <?php endif; ?>
   </div>
 </div>

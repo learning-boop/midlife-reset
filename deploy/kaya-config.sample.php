@@ -29,7 +29,13 @@ return [
     // trailing slash. Change it if the site ever moves again.
     'site_url' => 'https://kayaresetclinic.co.uk',
 
-    // Dr Sarika's admin password, hashed. Never the password itself.
+    // The address and password used to CREATE the admin account the first
+    // time the admin is opened after this change. From then on the account
+    // lives in the database and is changed from Account inside the admin —
+    // these two lines do nothing once that row exists.
+    'admin_email' => 'drsarika@kayaresetclinic.co.uk',
+
+    // Hashed. Never the password itself.
     // inc/install.php makes this for you — see the deployment notes.
     'admin_hash' => 'REPLACE_with_the_hash_from_install.php',
 

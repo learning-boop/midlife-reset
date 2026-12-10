@@ -33,7 +33,18 @@ a:hover{text-decoration:underline}
 .bar a:hover{color:#fff;text-decoration:none}
 .bar strong{font-weight:600;letter-spacing:.01em}
 .bar .sub{color:#9FB3AA;font-size:13.5px}
-.bar nav{display:flex;align-items:center;gap:18px}
+.bar nav{display:flex;align-items:center;gap:4px}
+/* The tabs read as tabs: the one you are on is picked out by a lighter ground
+   and a line beneath, so there is never a question which page this is. */
+.bar nav a{padding:17px 13px;border-bottom:3px solid transparent;margin-bottom:-3px;
+  white-space:nowrap}
+.bar nav a:hover{background:rgba(255,255,255,.06)}
+.bar nav a.on{color:#fff;border-bottom-color:var(--sage);background:rgba(255,255,255,.07)}
+.bar nav a.out{color:#9FB3AA}
+/* who is signed in, stated quietly rather than hidden behind a menu */
+.bar .who{color:#9FB3AA;font-size:13px;padding:0 10px 0 16px;
+  border-left:1px solid rgba(255,255,255,.16);margin-left:10px;
+  max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 main{padding:26px 0 70px}
@@ -56,7 +67,10 @@ h1{font-size:25px;margin:0 0 5px;letter-spacing:-.01em}
 label{display:block;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;
   color:var(--muted);font-weight:600;margin:16px 0 6px}
 label:first-child,.panel-body>label:first-of-type{margin-top:0}
-input[type=text],input[type=password],input[type=url],input[type=datetime-local],
+/* Listed by what they are NOT, so a type added later is styled by default
+   rather than silently left looking like someone else's form — which is what
+   happened to the email field when only a handful of types were named. */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]):not([type=button]),
 textarea,select{width:100%;padding:10px 12px;font:inherit;font-size:15.5px;
   border:1px solid var(--line-strong);border-radius:7px;background:var(--white);
   color:var(--ink)}
@@ -105,7 +119,17 @@ td a:hover{text-decoration:underline}
 .note.ok{background:#e8f3ec;border-color:#c5dfd0;color:#235340}
 .note.bad{background:#fbeaea;border-color:#edc9c9;color:#8a2b2b}
 
-.login{max-width:390px;margin:72px auto}
+.login{max-width:420px;margin:66px auto}
+
+/* ── the account page ───────────────────────────────────────────────── */
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+  align-items:start}
+/* a plain list of facts, label beside value, to be read rather than parsed */
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 20px;font-size:15px}
+.facts dt{color:var(--muted);font-size:12.5px;letter-spacing:.05em;
+  text-transform:uppercase;font-weight:600;align-self:center}
+.facts dd{margin:0;color:var(--ink)}
+@media (max-width:860px){ .account-grid{grid-template-columns:minmax(0,1fr)} }
 .empty{color:var(--muted);padding:34px 20px;text-align:center}
 
 /* ── the editor's two columns ───────────────────────────────────────── */
@@ -139,7 +163,11 @@ td a:hover{text-decoration:underline}
   .col-side{position:static}
 }
 @media (max-width:640px){
-  .bar .wrap{flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
+  .bar .wrap{flex-wrap:wrap;gap:0;padding-top:10px;padding-bottom:0}
+  .bar nav{width:100%;overflow-x:auto;gap:2px}
+  .bar nav a{padding:12px 10px;font-size:14px}
+  /* the address is the first thing to go when there is no room for it */
+  .bar .who{display:none}
   th.hide-sm,td.hide-sm{display:none}
   th,td{padding:11px 14px}
   .panel-body{padding:15px}

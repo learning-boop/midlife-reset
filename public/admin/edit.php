@@ -92,7 +92,7 @@ $isPublished = ($post['status'] ?? 'draft') === 'published';
 $image = $v('image');
 
 admin_head($post && !empty($post['id']) ? 'Edit article' : 'New article', true);
-admin_bar();
+admin_bar(true, 'articles');
 ?>
 <main>
   <div class="wrap">

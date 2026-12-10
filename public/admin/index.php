@@ -18,12 +18,16 @@ kaya_session();
 /* ── signing in ──────────────────────────────────────────────────────── */
 if (!is_logged_in()) {
     $error = '';
-    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    // Creates the table and seeds the first account from the configuration if
+    // this is the first run since the account moved into the database.
+    $setupProblem = ensure_admin_account();
+
+    if (!$setupProblem && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         check_csrf();
         $wait = lockout_remaining();
         if ($wait > 0) {
             $error = 'Too many attempts. Try again in ' . ceil($wait / 60) . ' minutes.';
-        } elseif (attempt_login((string) ($_POST['password'] ?? ''))) {
+        } elseif (attempt_login((string) ($_POST['email'] ?? ''), (string) ($_POST['password'] ?? ''))) {
             // Redirect rather than render, so a refresh does not repost the
             // password, and only to a path on this site — an open redirect
             // here would be a gift to a phishing page.
@@ -34,7 +38,10 @@ if (!is_logged_in()) {
             header('Location: ' . $next);
             exit;
         } else {
-            $error = 'That password is not right.';
+            // One message for both, so a wrong address and a wrong password
+            // are indistinguishable. Saying "no such account" would tell
+            // somebody which addresses exist.
+            $error = 'That address and password do not match an account.';
         }
     }
 
@@ -46,18 +53,30 @@ if (!is_logged_in()) {
         <div class="panel login">
           <div class="panel-head"><h2>Kaya Reset Clinic</h2></div>
           <div class="panel-body">
-          <h1>Sign in</h1>
-          <p class="lede">To write and publish articles.</p>
-          <?php if ($error !== ''): ?>
-            <p class="note bad"><?= e($error) ?></p>
-          <?php endif; ?>
-          <form method="post">
-            <?= csrf_field() ?>
-            <label for="pw">Password</label>
-            <input type="password" id="pw" name="password" required autofocus
-                   autocomplete="current-password">
-            <div class="row" style="margin-top:18px"><button class="btn" type="submit">Sign in</button></div>
-          </form>
+            <p class="lede" style="margin-bottom:18px">Sign in to write and publish articles.</p>
+
+            <?php if ($setupProblem): ?>
+              <p class="note bad"><?= e($setupProblem) ?></p>
+            <?php elseif ($error !== ''): ?>
+              <p class="note bad"><?= e($error) ?></p>
+            <?php endif; ?>
+
+            <?php if (!$setupProblem): ?>
+            <form method="post">
+              <?= csrf_field() ?>
+              <label for="em">Email address</label>
+              <input type="email" id="em" name="email" required autofocus
+                     autocomplete="username" value="<?= e((string) ($_POST['email'] ?? '')) ?>">
+
+              <label for="pw">Password</label>
+              <input type="password" id="pw" name="password" required
+                     autocomplete="current-password">
+
+              <div class="row" style="margin-top:20px">
+                <button class="btn" type="submit">Sign in</button>
+              </div>
+            </form>
+            <?php endif; ?>
           </div>
         </div>
       </div>
@@ -90,7 +109,7 @@ foreach ($posts as $p) {
 }
 
 admin_head('Articles');
-admin_bar();
+admin_bar(true, 'articles');
 ?>
 <main>
   <div class="wrap">

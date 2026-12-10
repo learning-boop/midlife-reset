@@ -1,20 +1,21 @@
 <?php
 /**
- * The admin login: one account, Dr Sarika's.
+ * Signing in and out.
  *
- * The password is never stored — only a hash of it, in the configuration file
- * outside public_html. inc/install.php prints the hash to paste there.
+ * The account itself — who may sign in, and with what — lives in the database;
+ * see account.php. This file is only about the session around it.
  */
 
 declare(strict_types=1);
 
 require_once __DIR__ . '/boot.php';
+require_once __DIR__ . '/account.php';
 
 /** Sends the visitor to the login page unless they are already signed in. */
 function require_login(): void
 {
     kaya_session();
-    if (!empty($_SESSION['admin'])) {
+    if (!empty($_SESSION['admin_id'])) {
         // A session that has sat idle all day is more likely to be an
         // unattended laptop than Dr Sarika still working.
         if (time() - (int) ($_SESSION['seen'] ?? 0) > 8 * 3600) {
@@ -31,40 +32,51 @@ function require_login(): void
 function is_logged_in(): bool
 {
     kaya_session();
-    return !empty($_SESSION['admin']);
+    return !empty($_SESSION['admin_id']);
 }
 
 /**
- * Checks a password and signs the visitor in.
+ * Checks an address and password, and signs the person in.
  *
- * Throttled by a counter in the session and a short wait on every attempt:
- * without one, a password can be guessed at thousands of tries a second.
- * This is not a substitute for a strong password, it buys time.
+ * Throttled by a counter in the session and a short wait on every attempt.
+ * Worth being honest about what that does: the counter lives in the session,
+ * so discarding the cookie resets it. It stops a person guessing and stops a
+ * stuck form hammering the server; it does not stop a determined attacker,
+ * which would need a record kept server-side against the address and the IP.
  */
-function attempt_login(string $password): bool
+function attempt_login(string $email, string $password): bool
 {
     kaya_session();
-    $c = kaya_config();
 
-    $fails = (int) ($_SESSION['fails'] ?? 0);
-    $until = (int) ($_SESSION['locked_until'] ?? 0);
-    if ($until > time()) {
+    if ((int) ($_SESSION['locked_until'] ?? 0) > time()) {
         return false;
     }
 
-    // password_verify compares in constant time, so the answer cannot be
-    // worked out from how long the comparison took.
-    if (password_verify($password, (string) ($c['admin_hash'] ?? ''))) {
-        // A new identifier on sign-in, so a session id an attacker planted
-        // beforehand is not the one that ends up signed in.
+    $account = admin_by_email($email);
+
+    // Verify against a dummy hash when the address is unknown, so that a wrong
+    // address and a wrong password take the same time to answer. Returning
+    // early on an unknown address would let someone learn which addresses
+    // exist just by timing the replies.
+    $hash = $account['password_hash']
+        ?? '$2y$10$usesomesillystringfoabcdefghijklmnopqrstuvwxyz0123456789ab';
+
+    if (password_verify($password, $hash) && $account) {
+        // A new identifier on sign-in, so a session id planted beforehand is
+        // not the one that ends up signed in.
         session_regenerate_id(true);
-        $_SESSION['admin'] = true;
+        $_SESSION['admin_id'] = (int) $account['id'];
         $_SESSION['seen'] = time();
         unset($_SESSION['fails'], $_SESSION['locked_until']);
+
+        // Rehash if PHP's default cost has moved on since this was set.
+        if (password_needs_rehash($hash, PASSWORD_DEFAULT)) {
+            set_admin_password((int) $account['id'], $password);
+        }
         return true;
     }
 
-    $fails++;
+    $fails = (int) ($_SESSION['fails'] ?? 0) + 1;
     $_SESSION['fails'] = $fails;
     if ($fails >= 5) {
         $_SESSION['locked_until'] = time() + 900;
