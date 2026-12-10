@@ -28,10 +28,32 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # Addresses in the admin without their .php. The file is still
+  # account.php on disk; only the address loses the extension, which is
+  # cosmetic but also means the admin stops advertising what it is built in.
+  #
+  # The redirect comes first and is external, so the two addresses do not both
+  # answer: anyone arriving at /admin/account.php is sent to /admin/account,
+  # and only that one is ever seen. %{ENV:REDIRECT_STATUS} keeps it from
+  # firing again on the internal rewrite below, which would loop.
+  # Never a POST. A redirect sends the browser somewhere else with a new
+  # request, and a 301 on a POST is widely turned into a GET — which would
+  # quietly break the picture upload, whose script posts to upload.php.
+  RewriteCond %{REQUEST_METHOD} !=POST
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^admin/([a-z-]+)\.php$ /admin/$1 [R=301,L]
+
+  RewriteCond %{DOCUMENT_ROOT}/admin/$1.php -f
+  RewriteRule ^admin/([a-z-]+)/?$ /admin/$1.php [L,QSA]
+
   # The blog is server-rendered by PHP, so these two addresses go to it
   # rather than to the React app. They sit above the prerendered-page rule
   # because /articles has no articles.html behind it and never will: the
   # articles live in the database, not in the build.
+  # A sitemap is expected to end .xml; the one that lists the articles has
+  # to be generated, so the address and the file differ.
+  RewriteRule ^sitemap-posts\.xml$ /sitemap-posts.php [L]
+
   RewriteRule ^articles/?$ /articles.php [L]
   RewriteRule ^articles/([A-Za-z0-9-]+)/?$ /articles.php?slug=$1 [L,QSA]
 

@@ -43,7 +43,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $errors[] = $problem;
         } else {
             flash('Your sign-in address has been changed.');
-            header('Location: /admin/account.php');
+            header('Location: /admin/account');
             exit;
         }
     } elseif ($action === 'password') {
@@ -61,7 +61,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             kaya_session();
             session_regenerate_id(true);
             flash('Your password has been changed.');
-            header('Location: /admin/account.php');
+            header('Location: /admin/account');
             exit;
         }
     }

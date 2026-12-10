@@ -77,7 +77,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         flash($in['status'] === 'published'
             ? 'Published. It is live, and in the sitemap.'
             : 'Saved as a draft. Nobody can see it yet.');
-        header('Location: /admin/edit.php?id=' . $savedId);
+        header('Location: /admin/edit?id=' . $savedId);
         exit;
     }
 
@@ -244,14 +244,14 @@ admin_bar(true, 'articles');
 (function () {
   var csrf = document.querySelector('input[name=csrf]').value;
 
-  /* Sends one file to upload.php and hands back its address. Everything that
+  /* Sends one file to the upload endpoint and hands back its address. Everything that
      can go wrong is reported in words rather than left as a silent failure:
      an upload that appears to do nothing is the worst kind. */
   function upload(file) {
     var data = new FormData();
     data.append('csrf', csrf);
     data.append('file', file);
-    return fetch('/admin/upload.php', { method: 'POST', body: data })
+    return fetch('/admin/upload', { method: 'POST', body: data })
       .then(function (r) { return r.json().catch(function () {
         throw new Error('The server did not answer properly. Is the uploads folder there?');
       }); })

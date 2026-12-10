@@ -124,7 +124,7 @@ admin_bar(true, 'articles');
     <?php show_flash(); ?>
 
     <div class="row" style="margin:0 0 18px">
-      <a class="btn" href="/admin/edit.php">Write a new article</a>
+      <a class="btn" href="/admin/edit">Write a new article</a>
     </div>
 
     <?php if (!$posts): ?>
@@ -149,7 +149,7 @@ admin_bar(true, 'articles');
           <?php foreach ($posts as $p): ?>
             <tr>
               <td>
-                <a href="/admin/edit.php?id=<?= (int) $p['id'] ?>"><?= e($p['title']) ?></a>
+                <a href="/admin/edit?id=<?= (int) $p['id'] ?>"><?= e($p['title']) ?></a>
                 <div class="hint">/articles/<?= e($p['slug']) ?></div>
               </td>
               <td>
@@ -164,7 +164,7 @@ admin_bar(true, 'articles');
                 <?php if ($p['status'] === 'published'): ?>
                   <a href="/articles/<?= e($p['slug']) ?>" target="_blank" rel="noopener">View</a> ·
                 <?php endif; ?>
-                <a href="/admin/edit.php?id=<?= (int) $p['id'] ?>">Edit</a>
+                <a href="/admin/edit?id=<?= (int) $p['id'] ?>">Edit</a>
               </td>
             </tr>
           <?php endforeach; ?>

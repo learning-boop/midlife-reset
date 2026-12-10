@@ -57,11 +57,11 @@ function admin_bar(bool $loggedIn = true, string $here = ''): void
     <?php if ($loggedIn): ?>
       <nav>
         <a href="/admin/"<?= $here === 'articles' ? ' class="on"' : '' ?>>Articles</a>
-        <a href="/admin/account.php"<?= $here === 'account' ? ' class="on"' : '' ?>>Account</a>
+        <a href="/admin/account"<?= $here === 'account' ? ' class="on"' : '' ?>>Account</a>
         <a href="/articles" target="_blank" rel="noopener">View the blog</a>
         <?php $me = function_exists('current_admin') ? current_admin() : null; ?>
         <?php if ($me): ?><span class="who" title="Signed in as"><?= e((string) $me['email']) ?></span><?php endif; ?>
-        <a href="/admin/logout.php" class="out">Sign out</a>
+        <a href="/admin/logout" class="out">Sign out</a>
       </nav>
     <?php endif; ?>
   </div>

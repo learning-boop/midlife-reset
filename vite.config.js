@@ -95,7 +95,7 @@ function seoFiles() {
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         `  <sitemap><loc>${SITE_URL}/sitemap-pages.xml</loc><lastmod>${today}</lastmod></sitemap>`,
-        `  <sitemap><loc>${SITE_URL}/sitemap-posts.php</loc></sitemap>`,
+        `  <sitemap><loc>${SITE_URL}/sitemap-posts.xml</loc></sitemap>`,
         '</sitemapindex>',
         '',
       ].join('\n')
