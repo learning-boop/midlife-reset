@@ -69,7 +69,10 @@ function seoFiles() {
         '',
       ].join('\n')
 
-      const urls = pages.map(({ path, priority }) => [
+      // A page marked noindex is not offered to search engines: the 404 is
+      // built like any other page so it has the real header and footer, but
+      // listing it in the sitemap would be asking them to index it.
+      const urls = pages.filter((p) => !p.noindex).map(({ path, priority }) => [
         '  <url>',
         `    <loc>${SITE_URL}${path}</loc>`,
         `    <lastmod>${today}</lastmod>`,

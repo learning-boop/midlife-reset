@@ -9,6 +9,17 @@
   RewriteEngine On
   RewriteBase /
 
+  # www and the bare domain both answered, which made every page two pages as
+  # far as a search engine is concerned. The canonical tags already pointed at
+  # the bare domain, but a canonical is a hint and a redirect is not.
+  #
+  # This sits above the https rule on purpose. http://www... would otherwise
+  # be sent to https://www... and only then here — two redirects where one
+  # will do. %1 is the host without its www, so the rule needs no copy of the
+  # domain name and keeps working if the site is ever moved.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
   # Anyone who types the bare domain arrives over plain http. Send them to
   # https permanently, before anything else is decided, so no page and no
   # asset is ever served unencrypted.
@@ -70,7 +81,28 @@
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^([A-Za-z0-9_-]+)/?$ /$1.html [L]
 
-  RewriteRule . /index.html [L]
+  # Nothing else is the app's to answer.
+  #
+  # This used to be `RewriteRule . /index.html [L]`, which handed the home page
+  # to any address at all with a 200 beside it. A visitor following a dead link
+  # landed somewhere that looked like success and had to work out for
+  # themselves that their page was gone; a search engine was told that every
+  # typo was a real page. Removing it lets Apache answer 404, and
+  # ErrorDocument below serves a proper page with the site's own header and
+  # footer. Every real address is already matched above: the seven prerendered
+  # pages, the blog, the admin and any actual file.
+</IfModule>
+
+# A 404 that says 404. The page is built with the rest of the site, so it
+# carries the real header and footer, and it asks not to be indexed.
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  # Tell a browser to reach this site over https for itself, so a typed or
+  # stale http address never leaves the building. Deliberately one day to start
+  # with: HSTS cannot be taken back faster than the max-age already handed out,
+  # so it is raised once the redirects have been watched in the wild.
+  Header always set Strict-Transport-Security "max-age=86400"
 </IfModule>
 
 # Vite puts a content hash in every asset filename, so a changed file is a new

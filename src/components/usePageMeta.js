@@ -47,7 +47,7 @@ function setCanonical(href) {
   tag.setAttribute('href', href)
 }
 
-export default function usePageMeta(title, description) {
+export default function usePageMeta(title, description, { noindex = false } = {}) {
   // Moving between pages here never reloads the document, so the tag manager's
   // own pageview — which fires once, when the document loads — would count the
   // first page a visitor landed on and nothing after it. Someone who arrives
@@ -61,6 +61,12 @@ export default function usePageMeta(title, description) {
   useEffect(() => {
     if (title) document.title = title
     setMeta('description', 'name', description)
+
+    // A noindex page says so in the page itself as well as being left out of
+    // the sitemap. The sitemap is an invitation; this is the instruction.
+    const robots = document.head.querySelector('meta[name="robots"]')
+    if (noindex) setMeta('robots', 'name', 'noindex, follow')
+    else if (robots) robots.remove()
 
     // The address without a query string or a hash: those identify a place on
     // the page or where a visitor came from, not a different page, and a
@@ -107,5 +113,5 @@ export default function usePageMeta(title, description) {
       })
     }
     settled.current = true
-  }, [title, description])
+  }, [title, description, noindex])
 }

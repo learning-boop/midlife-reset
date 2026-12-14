@@ -1,5 +1,6 @@
 import { fees, site } from '../data/content'
 import BookLink from './BookLink'
+import SiteLink from './SiteLink'
 import FillText from './FillText'
 
 // The page follows the copy's own argument: choose from the table, take the
@@ -49,6 +50,15 @@ function Card({ item }) {
         )}
 
         {item.note && <p className="fee-note">{item.note}</p>}
+
+        {/* One link from a price to the page that explains what it buys. The
+            price cards were the only place on the site describing a service
+            with no way through to its own page. */}
+        {item.link && (
+          <p className="fee-link">
+            <SiteLink href={item.link[0]}>{item.link[1]} →</SiteLink>
+          </p>
+        )}
         {item.callout && <p className="fee-callout">{item.callout}</p>}
       </div>
     </article>

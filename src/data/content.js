@@ -433,6 +433,7 @@ export const fees = {
     {
       name: 'Menopause & Midlife Health Assessment',
       price: '£165',
+      link: ['/menopause', 'About menopause care'],
       meta: '60 minutes',
       body: 'A comprehensive consultation for women navigating the symptoms of perimenopause and menopause, including whether HRT is right for you.',
       idealTitle: 'Ideal for women experiencing',
@@ -457,6 +458,7 @@ export const fees = {
     {
       name: 'Doctor-Led Weight Management',
       price: '£110',
+      link: ['/metabolic', 'About metabolic care'],
       meta: 'Initial consultation · then £59 per month',
       body: 'Ongoing, doctor-led weight management for women who may benefit from medical treatment alongside lifestyle support. The focus is losing fat while protecting muscle, with safe monitoring every month.',
       idealTitle: 'Ideal for women experiencing',
@@ -479,6 +481,7 @@ export const fees = {
     {
       name: 'Midlife Metabolic Health Assessment',
       price: '£225',
+      link: ['/metabolic', 'About metabolic care'],
       meta: 'Two consultations (60 + 45 minutes)',
       body: 'A one-off assessment to understand your metabolic health and future risk, with a clear plan to act on. If you need ongoing support, it leads naturally into a programme.',
       idealTitle: 'Ideal for women experiencing',
@@ -527,6 +530,7 @@ export const fees = {
     {
       name: 'Longevity & Preventative Health Assessment',
       price: 'Price on enquiry',
+      link: ['/longevity', 'About longevity care'],
       meta: 'For men and women · two consultations (60 + 45 minutes)',
       body: 'For men and women with no current symptoms who want to stay well for longer. A detailed check of your heart, metabolic, muscle and bone health, so you can act early.',
       list: [

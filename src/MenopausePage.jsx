@@ -1,5 +1,6 @@
 import Header from './components/Header'
 import Menopause from './components/Menopause'
+import RelatedCare from './components/RelatedCare'
 import Discovery from './components/Discovery'
 import Footer from './components/Footer'
 import ProgressBar from './components/ProgressBar'
@@ -15,6 +16,7 @@ export default function MenopausePage() {
       <ProgressBar />
       <Header />
       <Menopause />
+      <RelatedCare current="/menopause" />
       <Discovery />
       <Footer />
     </>

@@ -5,6 +5,7 @@ import MetabolicPage from './MetabolicPage'
 import LongevityPage from './LongevityPage'
 import FeesPage from './FeesPage'
 import PrivacyPage from './PrivacyPage'
+import NotFoundPage from './NotFoundPage'
 import { pages } from './data/pages'
 
 // What renders at each address. The addresses themselves, with the title and
@@ -19,6 +20,7 @@ const elements = {
   '/longevity': <LongevityPage />,
   '/fees': <FeesPage />,
   '/privacy': <PrivacyPage />,
+  '/404': <NotFoundPage />,
 }
 
 export const routes = pages.map((page) => {

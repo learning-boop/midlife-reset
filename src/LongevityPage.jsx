@@ -1,5 +1,6 @@
 import Header from './components/Header'
 import Longevity from './components/Longevity'
+import RelatedCare from './components/RelatedCare'
 import Discovery from './components/Discovery'
 import Footer from './components/Footer'
 import ProgressBar from './components/ProgressBar'
@@ -15,6 +16,7 @@ export default function LongevityPage() {
       <ProgressBar />
       <Header />
       <Longevity />
+      <RelatedCare current="/longevity" />
       <Discovery />
       <Footer />
     </>

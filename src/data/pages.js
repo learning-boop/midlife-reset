@@ -58,6 +58,16 @@ export const pages = [
       'Prices for menopause, metabolic, weight management and longevity assessments with Dr Sarika Gorantyal. Free 15-minute discovery call. Online or Newcastle.',
   },
   {
+    // Served by Apache for any address that does not exist. It is built like
+    // every other page so it carries the real header and footer, but it is
+    // kept out of the sitemap and tells search engines not to index it: a 404
+    // is not a page anyone should arrive at from a search result.
+    path: '/404',
+    title: 'Page not found | Kaya Reset Clinic',
+    description: 'That page could not be found. Links to menopause, metabolic and longevity care at Kaya Reset Clinic.',
+    noindex: true,
+  },
+  {
     path: '/privacy',
     title: 'Privacy policy | Kaya Reset Clinic',
     description:
