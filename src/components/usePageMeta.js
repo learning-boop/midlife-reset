@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import schemaFor from '../data/schema'
 
 // With one index.html serving every route, the title and description in it
 // belong to the home page. Each other page sets its own here, as the route
@@ -47,6 +48,16 @@ function setCanonical(href) {
 }
 
 export default function usePageMeta(title, description) {
+  // Moving between pages here never reloads the document, so the tag manager's
+  // own pageview — which fires once, when the document loads — would count the
+  // first page a visitor landed on and nothing after it. Someone who arrives
+  // on the home page and reads three more would register as one view of one
+  // page. A route change pushes an event instead, carrying the address and
+  // title the visitor is actually on, so a pageview tag in the container can
+  // fire on it. The first render is skipped: the document load already counted
+  // that one, and counting it twice is worse than not counting it.
+  const settled = useRef(false)
+
   useEffect(() => {
     if (title) document.title = title
     setMeta('description', 'name', description)
@@ -71,5 +82,30 @@ export default function usePageMeta(title, description) {
     setMeta('twitter:title', 'name', title)
     setMeta('twitter:description', 'name', description)
     setMeta('twitter:image', 'name', SITE_URL + '/images/dr-sarika-seated.jpg')
+
+    // Structured data for the page. Written here rather than in index.html so
+    // each route gets its own, and so the prerenderer bakes it into that
+    // page's HTML — a crawler that runs no JavaScript still reads it.
+    //
+    // The blocks this hook owns are marked, so switching route replaces them
+    // and leaves anything else on the page alone.
+    document.head.querySelectorAll('script[data-kaya-schema]').forEach((el) => el.remove())
+    for (const block of schemaFor(window.location.pathname)) {
+      const el = document.createElement('script')
+      el.type = 'application/ld+json'
+      el.setAttribute('data-kaya-schema', '')
+      el.textContent = JSON.stringify(block)
+      document.head.appendChild(el)
+    }
+
+    if (settled.current) {
+      window.dataLayer = window.dataLayer || []
+      window.dataLayer.push({
+        event: 'spa_pageview',
+        page_path: window.location.pathname,
+        page_title: title,
+      })
+    }
+    settled.current = true
   }, [title, description])
 }

@@ -83,8 +83,25 @@ function render_page(array $o, callable $body): void
     JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
 ) ?></script>
 <?php endif; ?>
+<!-- Google Tag Manager, container GTM-PFMJ9TSD. The same container as the
+     React pages, so the blog's traffic lands in one place rather than looking
+     like a separate site. The admin deliberately does not carry it: tracking
+     the one person who writes the articles tells nobody anything. -->
+<script>
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var f = d.getElementsByTagName(s)[0], j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-PFMJ9TSD');
+</script>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFMJ9TSD"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="root">
 <?= $chrome['header'] ?>
 <main>

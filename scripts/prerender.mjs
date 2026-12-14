@@ -105,6 +105,14 @@ function dumpDom(url, profileDir) {
       `--user-data-dir=${profileDir}`,
       // The whole reason the snapshot is safe — see the note at the top.
       '--force-prefers-reduced-motion',
+      // Google Tag Manager ships in the page, and this is a real Chrome
+      // loading every route. Left alone it would fire a pageview for each one
+      // on every build, filling the client's analytics with traffic that is
+      // really just the build machine. Resolving the tag host to nowhere stops
+      // the request without removing the snippet from the HTML being saved —
+      // the markup still ships, it simply cannot phone home while being made.
+      '--host-resolver-rules=MAP *.googletagmanager.com 127.0.0.1:9,'
+        + 'MAP *.google-analytics.com 127.0.0.1:9',
       // Fast-forward timers so anything deferred has run by the time the DOM
       // is taken, without waiting out the wall clock.
       '--virtual-time-budget=9000',
