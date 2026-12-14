@@ -19,8 +19,10 @@ function Card({ item }) {
           {item.price && <div className="price">{item.price}</div>}
         </div>
 
-        {/* the standing price, kept beside the introductory one rather than
-            replaced by it, so nobody is surprised later */}
+        {/* An earlier price shown beside the current one, and a short line of
+            conditions under it. No fee uses either at the moment — the
+            introductory price they were added for has been withdrawn — but
+            they stay so a future one can be set in the content file alone. */}
         {item.priceWas && <p className="fee-was">{item.priceWas}</p>}
         {item.meta && <div className="fee-meta">{item.meta}</div>}
         {item.lede && <p className="fee-lede">{item.lede}</p>}

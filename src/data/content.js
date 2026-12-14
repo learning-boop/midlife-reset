@@ -399,7 +399,7 @@ export const fees = {
     },
     {
       service: 'Midlife Metabolic Health Assessment',
-      price: '£225 introductory price (usually £275)',
+      price: '£225',
       bestFor: 'Understanding your metabolic risk (one-off)',
       included: 'Two consultations, including a results review',
     },
@@ -479,12 +479,7 @@ export const fees = {
     {
       name: 'Midlife Metabolic Health Assessment',
       price: '£225',
-      // The introductory figure leads because that is what the first ten
-      // patients pay; the standing price stays beside it rather than being
-      // replaced. Both need revisiting once those ten are taken.
-      priceWas: 'Introductory price · usually £275',
       meta: 'Two consultations (60 + 45 minutes)',
-      lede: 'Introductory price for the first 10 patients.',
       body: 'A one-off assessment to understand your metabolic health and future risk, with a clear plan to act on. If you need ongoing support, it leads naturally into a programme.',
       idealTitle: 'Ideal for women experiencing',
       ideal: [
@@ -505,7 +500,7 @@ export const fees = {
         'Personalised nutrition, activity and lifestyle plan',
         'Guidance on protecting muscle and bone health',
       ],
-      note: 'Blood tests are charged separately.',
+      note: 'Blood tests are charged separately. Prescription charges will apply separately.',
     },
     {
       name: 'The Kaya Midlife Reset',
