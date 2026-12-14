@@ -23,7 +23,18 @@ const Hero = forwardRef(function Hero(_, ref) {
           <h1>
             {hero.lead}{' '}
             <span className="rot-wrap">
-              <span className="rot-size" aria-hidden="true">{longestTail}</span>
+              {/* The sizer reserves the width of the longest phrase so the line
+                  never reflows as it cycles. Its text used to sit here as a real
+                  child, which meant the <h1> read, to anything that extracts text
+                  rather than honouring aria-hidden, as "…for midlife and
+                  beyond.led by a doctor." — the sizer's phrase run straight into
+                  the typed one. Search engines do exactly that, so the page's
+                  single most important heading was nonsense to them.
+
+                  The phrase now arrives as an attribute and is drawn by CSS
+                  content, which reserves the same width to the pixel but is not
+                  part of the heading's text. The words are unchanged. */}
+              <span className="rot-size" aria-hidden="true" data-longest={longestTail} />
               <span className="hero-tail rot">{tail}</span>
             </span>
           </h1>

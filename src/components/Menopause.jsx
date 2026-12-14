@@ -22,17 +22,17 @@ export default function Menopause() {
           <Shot src={m.leadImage} alt="" />
         </div>
 
-        <h3 className="sub">{m.stagesTitle}</h3>
+        <h2 className="sub">{m.stagesTitle}</h2>
         <div className="stages">
           {m.stages.map(([name, body]) => (
             <div className="stage" key={name} data-reveal>
-              <h4>{name}</h4>
+              <h3>{name}</h3>
               <p>{body}</p>
             </div>
           ))}
         </div>
 
-        <h3 className="sub">{m.symptomsTitle}</h3>
+        <h2 className="sub">{m.symptomsTitle}</h2>
         <p className="lede">{m.symptomsIntro}</p>
         <ul className="symptoms">
           {m.symptoms.map((s) => <li key={s}>{s}</li>)}
@@ -41,19 +41,19 @@ export default function Menopause() {
         <div className="care">
           <div className="page-split">
             <div>
-              <h3 className="sub">{m.careTitle}</h3>
+              <h2 className="sub">{m.careTitle}</h2>
               <p className="lede">{m.careIntro}</p>
-              <h4 className="sub-sm">{m.optionsTitle}</h4>
+              <h3 className="sub-sm">{m.optionsTitle}</h3>
               <div className="cols-2">
                 {m.options.map(([t, b]) => (
-                  <div key={t} data-reveal><h5>{t}</h5><p>{b}</p></div>
+                  <div key={t} data-reveal><h4>{t}</h4><p>{b}</p></div>
                 ))}
               </div>
             </div>
             <Shot src={m.careImage} alt="" wrapClass="split-shot" />
           </div>
 
-          <h4 className="sub-sm">{m.expectTitle}</h4>
+          <h3 className="sub-sm">{m.expectTitle}</h3>
           <ol className="expect">
             {m.expect.map(([t, b]) => (
               <li key={t}><strong>{t}</strong> — {b}</li>

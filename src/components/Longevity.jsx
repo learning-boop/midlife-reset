@@ -21,25 +21,25 @@ export default function Longevity() {
           <Shot src={l.leadImage} alt="" />
         </div>
 
-        <h3 className="sub">{l.shapesTitle}</h3>
+        <h2 className="sub">{l.shapesTitle}</h2>
         <div className="cols-2">
           {l.shapes.map(([t, b]) => (
-            <div key={t} data-reveal><h5>{t}</h5><p>{b}</p></div>
+            <div key={t} data-reveal><h3>{t}</h3><p>{b}</p></div>
           ))}
         </div>
 
         <div className="page-split">
           <div>
-            <h3 className="sub">{l.midlifeTitle}</h3>
+            <h2 className="sub">{l.midlifeTitle}</h2>
             <p className="lede">{l.midlifeBody}</p>
           </div>
           <Shot src={l.midlifeImage} alt="" wrapClass="split-shot" />
         </div>
 
-        <h3 className="sub">{l.includesTitle}</h3>
+        <h2 className="sub">{l.includesTitle}</h2>
         <ol className="assess">
           {l.includes.map(([t, b]) => (
-            <li key={t} data-reveal><h5>{t}</h5><p>{b}</p></li>
+            <li key={t} data-reveal><h3>{t}</h3><p>{b}</p></li>
           ))}
         </ol>
         <p className="note-line">{l.optional}</p>

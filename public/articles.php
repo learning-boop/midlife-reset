@@ -29,9 +29,9 @@ $slug === '' ? render_index() : render_article($slug);
 function render_index(): void
 {
     $posts = live_posts(60);
-    $title = 'Articles | Kaya Reset Clinic';
-    $description = 'Notes on midlife health, menopause, metabolic health and longevity from '
-        . 'Dr Sarika Gorantyal, Lifestyle Medicine and Longevity Doctor.';
+    $title = 'Menopause & Midlife Health Articles by a GP | Kaya Reset';
+    $description = 'Plain-English guides to perimenopause, menopause, midlife weight, '
+        . 'insulin resistance and longevity, written and reviewed by Dr Sarika Gorantyal, GP.';
 
     render_page([
         'title' => $title,

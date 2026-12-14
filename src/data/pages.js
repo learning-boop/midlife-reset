@@ -20,48 +20,48 @@
 export const pages = [
   {
     path: '/',
-    title: 'Kaya Reset Clinic | Metabolic Health, Menopause Support & Longevity | Dr Sarika Gorantyal',
+    title: 'Private Menopause & Metabolic Doctor, Newcastle | Kaya Reset',
     description:
-      'Doctor-led care for metabolic health, weight, perimenopause and menopause support, and longevity with Dr Sarika Gorantyal, Lifestyle Medicine & Longevity Doctor. Virtual and face-to-face consultations.',
+      'GP-led menopause, midlife weight and longevity care with Dr Sarika Gorantyal. Online across the UK or face to face in Newcastle. Free 15-minute call.',
     // the home page is the one anyone should land on first; the rest sit a
     // step below it in the sitemap
     priority: '1.0',
   },
   {
     path: '/about',
-    title: 'Dr Sarika Gorantyal | Kaya Reset Clinic',
+    title: 'Dr Sarika Gorantyal, GP (MRCGP) | Kaya Reset Clinic',
     description:
-      'Dr Sarika Gorantyal, GP, on her own experience of surgical menopause at 44 and the doctor-led approach to longevity, lifestyle medicine and menopause care that came out of it. Qualifications and accreditation.',
+      'Dr Sarika Gorantyal, MRCGP, is a GP with a Diploma in Lifestyle Medicine, offering menopause, metabolic and longevity care, online and in Newcastle.',
   },
   {
     path: '/menopause',
-    title: 'Menopause & perimenopause care | Kaya Reset Clinic',
+    title: 'Menopause & Perimenopause Doctor, Newcastle | Kaya Reset',
     description:
-      'Symptom-led assessment and a personalised plan for perimenopause and menopause — sleep, mood, energy, focus and weight. Doctor-led, virtual or face to face.',
+      'A 60-minute GP assessment for perimenopause and menopause symptoms with Dr Sarika Gorantyal, with a personal plan. Online or in Newcastle upon Tyne.',
   },
   {
     path: '/metabolic',
-    title: 'Metabolic health in midlife women | Kaya Reset Clinic',
+    title: 'Midlife Metabolic Health Doctor, Newcastle | Kaya Reset',
     description:
-      'A medical, whole-picture approach to midlife weight change, looking beyond calories to the hormonal and metabolic factors behind it, with blood tests and a personalised plan.',
+      'Doctor-led help with midlife weight change: assessment, blood tests and a personalised lifestyle plan with Dr Sarika Gorantyal. Online or in Newcastle.',
   },
   {
     path: '/longevity',
-    title: 'Longevity care for men and women | Kaya Reset Clinic',
+    title: 'Longevity & Preventative Health, Newcastle | Kaya Reset',
     description:
-      'Advanced blood panel, DEXA scan and optional VO2 max testing, with a personalised plan to protect your heart, metabolic, muscle and bone health.',
+      'Advanced blood tests, a DEXA scan and optional VO2 max testing, with a personal plan from Dr Sarika Gorantyal, GP. For men and women, online or Newcastle.',
   },
   {
     path: '/fees',
-    title: 'Fees | Kaya Reset Clinic',
+    title: 'Fees: Menopause, Metabolic & Longevity Care | Kaya Reset',
     description:
-      'Fees for midlife health, metabolic and longevity assessments and The Kaya Midlife Reset programme with Dr Sarika Gorantyal. Virtually or face to face.',
+      'Prices for menopause, metabolic, weight management and longevity assessments with Dr Sarika Gorantyal. Free 15-minute discovery call. Online or Newcastle.',
   },
   {
     path: '/privacy',
     title: 'Privacy policy | Kaya Reset Clinic',
     description:
-      'How Kaya Reset Clinic collects, uses and protects your personal and health information, the lawful basis for it, who it is shared with and your rights under UK data protection law.',
+      'How Kaya Reset Clinic collects, uses and protects your personal and health information, and your rights under UK data protection law.',
   },
 ]
 

@@ -113,6 +113,9 @@ footer .logo-mark{background:var(--sand);border-radius:50%;
 .rot-wrap{display:block;display:grid}
 .rot-wrap>*{grid-area:1/1;justify-self:start}
 .rot-size{visibility:hidden}
+/* the sizer's phrase, drawn rather than written, so it holds the width open
+   without becoming part of the heading's text — see Hero.jsx */
+.rot-size::before{content:attr(data-longest)}
 .rot{border-right:2px solid rgba(255,255,255,.7);padding-right:4px;animation:blink 1s step-end infinite}
 @keyframes blink{50%{border-color:transparent}}
 @media (prefers-reduced-motion:reduce){.rot{animation:none}}
@@ -1021,9 +1024,15 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
 .sub{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.3vw,30px);
   margin:52px 0 18px;line-height:1.2}
 .narrow-head + .sub{margin-top:0}
-.sub-sm{font-family:var(--serif);font-weight:400;font-size:20px;margin:34px 0 16px}
+.sub-sm{font-family:var(--serif);font-weight:400;font-size:20px;margin:34px 0 16px;
+  letter-spacing:normal;line-height:1.62}
 .cols-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
-.cols-2 h5{font-family:var(--serif);font-weight:400;font-size:19px;margin-bottom:6px}
+/* Heading levels changed for document structure only — the tag carries the
+   outline, the type must not move. These headings were h4 or h5, which the
+   global h1,h2,h3 rule never touched; as h3 they would pick up its tighter
+   letter-spacing and line-height. Both are pinned back to what they were. */
+.cols-2 h3,.cols-2 h4,.cols-2 h5{font-family:var(--serif);font-weight:400;
+  font-size:19px;margin-bottom:6px;letter-spacing:normal;line-height:1.62}
 .cols-2 p{font-size:16px;color:var(--muted)}
 .note-line{margin-top:22px;font-size:16px;color:var(--muted);max-width:68ch}
 .symptoms{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1083,7 +1092,8 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
 .menopause{background:var(--sand)}
 .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .stage{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:26px 24px}
-.stage h4{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:8px}
+.stage h3{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:8px;
+  letter-spacing:normal;line-height:1.62}
 .stage p{font-size:15.5px;color:var(--muted)}
 .care{margin-top:8px}
 
@@ -1092,20 +1102,21 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
   padding:34px 36px;max-width:860px}
 .sa-panel .kicker{color:var(--terracotta-deep)}
 .sa-panel .kicker::before{background:var(--terracotta)}
-.sa-panel h3{font-size:24px;margin-bottom:12px}
+.sa-panel h2{font-size:24px;margin-bottom:12px}
 .sa-panel p{font-size:16.5px;color:var(--ink)}
 
 /* longevity, on the dark ground */
 .longevity{background:var(--green);color:#fff}
 .longevity .kicker{color:#9FB3AA}
-.longevity h2,.longevity .sub,.longevity h5{color:#fff}
+.longevity h2,.longevity .sub,.longevity .cols-2 h3,.longevity .assess h3{color:#fff}
 .longevity .lede,.longevity p,.longevity .note-line{color:#C9D6D0}
 .assess{list-style:none;counter-reset:a;display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:22px}
 .assess li{counter-increment:a;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
 .assess li::before{content:counter(a,decimal-leading-zero);display:block;
   font-family:var(--serif);font-size:14px;color:var(--sage);margin-bottom:8px}
-.assess h5{font-family:var(--serif);font-weight:400;font-size:19px;margin-bottom:6px}
+.assess h3{font-family:var(--serif);font-weight:400;font-size:19px;margin-bottom:6px;
+  letter-spacing:normal;line-height:1.62}
 .assess p{font-size:15.5px}
 
 /* fees */

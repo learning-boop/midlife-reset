@@ -21,27 +21,27 @@ export default function Metabolic() {
           <Shot src={m.leadImage} alt="" />
         </div>
 
-        <h3 className="sub">{m.changesTitle}</h3>
+        <h2 className="sub">{m.changesTitle}</h2>
         <div className="cols-2">
           {m.changes.map(([t, b]) => (
-            <div key={t} data-reveal><h5>{t}</h5><p>{b}</p></div>
+            <div key={t} data-reveal><h3>{t}</h3><p>{b}</p></div>
           ))}
         </div>
         <p className="note-line">{m.changesNote}</p>
 
-        <h3 className="sub">{m.testsTitle}</h3>
+        <h2 className="sub">{m.testsTitle}</h2>
         <p className="lede">{m.testsIntro}</p>
         <ul className="symptoms">
           {m.tests.map((t) => <li key={t}>{t}</li>)}
         </ul>
         <p className="note-line">{m.testsNote}</p>
 
-        <h3 className="sub">{m.approachTitle}</h3>
+        <h2 className="sub">{m.approachTitle}</h2>
         <p className="lede">{m.approachBody}</p>
 
         <div className="page-split">
           <div>
-            <h3 className="sub">{m.includesTitle}</h3>
+            <h2 className="sub">{m.includesTitle}</h2>
             <ol className="expect">
               {m.includes.map(([t, b]) => (
                 <li key={t}><strong>{t}</strong> — {b}</li>
@@ -54,7 +54,7 @@ export default function Metabolic() {
 
         <div className="sa-panel" data-reveal>
           <p className="kicker">{m.southAsian.kicker}</p>
-          <h3>{m.southAsian.title}</h3>
+          <h2>{m.southAsian.title}</h2>
           <p>{m.southAsian.body}</p>
         </div>
       </div>
