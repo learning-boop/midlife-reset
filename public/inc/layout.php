@@ -83,6 +83,23 @@ function render_page(array $o, callable $body): void
     JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
 ) ?></script>
 <?php endif; ?>
+<!-- Consent defaults, which must run BEFORE the container below. Denied here
+     means GTM loads but stores nothing and sends no identifying data until the
+     visitor agrees; after the container it would be too late, the tags having
+     already fired. security_storage is strictly necessary and needs no
+     consent. Kept identical to the one in index.html — the two pages share a
+     container, so they must not disagree about its defaults. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    security_storage: 'granted'
+  });
+</script>
 <!-- Google Tag Manager, container GTM-PFMJ9TSD. The same container as the
      React pages, so the blog's traffic lands in one place rather than looking
      like a separate site. The admin deliberately does not carry it: tracking
@@ -122,6 +139,28 @@ function render_page(array $o, callable $body): void
   });
 })();
 </script>
+<!-- Cookie consent, the same markup and the same /consent.js as the React
+     pages, so a visitor who answers on an article is not asked again on the
+     home page: one container, one answer, one place it is stored. Both
+     buttons carry equal weight because the ICO requires refusing to be as
+     easy as agreeing. -->
+<div id="cookie-consent" class="consent" role="dialog" aria-modal="false"
+     aria-labelledby="consent-title" hidden>
+  <div class="consent-inner">
+    <div class="consent-text">
+      <p id="consent-title" class="consent-head">Cookies on this site</p>
+      <p>We use cookies to measure how the site is used, which helps us
+        improve it. We only set them if you agree. Essential cookies that
+        make the site work are always on. See our
+        <a href="/privacy">privacy policy</a>.</p>
+    </div>
+    <div class="consent-buttons">
+      <button type="button" class="consent-btn" data-consent="rejected">Reject</button>
+      <button type="button" class="consent-btn" data-consent="accepted">Accept</button>
+    </div>
+  </div>
+</div>
+<script src="/consent.js" defer></script>
 </body>
 </html>
     <?php

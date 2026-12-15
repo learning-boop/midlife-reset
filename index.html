@@ -7,6 +7,24 @@
     <title>Kaya Reset Clinic | Metabolic Health, Menopause Support &amp; Longevity | Dr Sarika Gorantyal</title>
     <meta name="description" content="Doctor-led care for metabolic health, weight, perimenopause and menopause support, and longevity with Dr Sarika Gorantyal, Lifestyle Medicine &amp; Longevity Doctor. Virtual and face-to-face consultations." />
 
+    <!-- Consent defaults, which must run BEFORE the container below.
+         Denied here means GTM loads but stores nothing and sends no
+         identifying data until the visitor agrees. Putting this after the
+         container would be the whole exercise wasted: the tags would already
+         have fired. security_storage is strictly necessary and needs no
+         consent. See /consent.js for why it is done this way. -->
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        security_storage: 'granted',
+      })
+    </script>
+
     <!-- Google Tag Manager, container GTM-PFMJ9TSD.
 
          This is Google's own snippet rather than the shorter one that was
@@ -36,6 +54,34 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFMJ9TSD"
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="root"></div>
+    <!-- Cookie consent. Static markup rather than built by script, so the
+         prerendered pages carry it in the right state and a returning visitor
+         who already answered never sees it flash past. Hidden until
+         /consent.js has read the stored answer. Fixed to the bottom, so
+         showing it shifts nothing on the page.
+
+         Both buttons are the same size, weight and prominence. That is not a
+         style preference: the ICO requires refusing to be as easy as
+         agreeing, and the usual bright Accept beside a muted Manage link is
+         exactly what that rule is about. -->
+    <div id="cookie-consent" class="consent" role="dialog" aria-modal="false"
+         aria-labelledby="consent-title" hidden>
+      <div class="consent-inner">
+        <div class="consent-text">
+          <p id="consent-title" class="consent-head">Cookies on this site</p>
+          <p>We use cookies to measure how the site is used, which helps us
+            improve it. We only set them if you agree. Essential cookies that
+            make the site work are always on. See our
+            <a href="/privacy">privacy policy</a>.</p>
+        </div>
+        <div class="consent-buttons">
+          <button type="button" class="consent-btn" data-consent="rejected">Reject</button>
+          <button type="button" class="consent-btn" data-consent="accepted">Accept</button>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.jsx"></script>
+    <script src="/consent.js" defer></script>
   </body>
 </html>

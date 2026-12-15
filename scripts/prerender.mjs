@@ -134,8 +134,26 @@ function dumpDom(url, profileDir) {
 // Checks worth failing the build over. A snapshot that is quietly wrong is
 // worse than no snapshot: it would be published and look fine in a browser,
 // because the browser runs the scripts that paper over it.
+// The consent banner is in the page before any script runs, so that it is
+// there for a reader whose first paint beats JavaScript. But this snapshot is
+// taken with the scripts running, and consent.js un-hides the banner when it
+// finds no stored answer — which, in a fresh build, is always. Left alone, the
+// banner would be baked visible into every page and shown to people who had
+// already answered. The snapshot is put back to the state the page is meant to
+// ship in, and check() below refuses to build if it ever is not.
+function rehideConsent(html) {
+  return html.replace(
+    /(<div id="cookie-consent")((?:(?!>)[\s\S])*?)(>)/,
+    (m, open, attrs, close) => (/(^|\s)hidden(\s|$|=)/.test(attrs) ? m : open + attrs + ' hidden' + close)
+  )
+}
+
 function check(html, route) {
   const problems = []
+  const consentTag = (html.match(/<div id="cookie-consent"(?:(?!>)[\s\S])*?>/) || [])[0]
+  if (consentTag && !/(^|\s)hidden(\s|>|=)/.test(consentTag)) {
+    problems.push('consent banner snapshotted visible — it would show to people who already answered')
+  }
   const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || ''
   const h1s = html.match(/<h1[\s>]/gi) || []
   if (!title.trim()) problems.push('no title')
@@ -215,7 +233,7 @@ async function main() {
 
   try {
     for (const route of ROUTES) {
-      const html = await dumpDom(`http://127.0.0.1:${port}${route}`, profileDir)
+      const html = rehideConsent(await dumpDom(`http://127.0.0.1:${port}${route}`, profileDir))
       const title = check(html, route)
       const name = route === '/' ? 'index.html' : `${route.slice(1)}.html`
       await writeFile(resolve(DIST, name), html, 'utf8')
