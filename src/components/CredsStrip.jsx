@@ -1,3 +1,4 @@
+import Img from './Img'
 import { accreditations } from '../data/content'
 
 // The bodies behind Dr Sarika's registration and training, as their own marks.
@@ -18,7 +19,7 @@ export default function CredsStrip() {
       <div className="wrap">
         <div className="creds-row">
           {accreditations.map(([name, logo]) => (
-            <img key={name} src={logo} alt={name} loading="lazy" />
+            <Img key={name} src={logo} alt={name} />
           ))}
         </div>
       </div>
