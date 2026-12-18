@@ -1573,3 +1573,24 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
 @media (max-width:760px){
   .contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
 }
+
+
+/* ── A patient's words, set just before the invitation to book ─────────
+   sand-deep, not white: the band reads as a pause between the FAQs above
+   and the discovery call below without becoming a third dark section on a
+   page that already carries two.
+
+   The opening mark sits on its own line rather than floating beside the
+   text, so the quote still begins at the left margin and the first line
+   is not indented around a glyph. It is decoration over punctuation the
+   sentence already has, which is why the markup hides it from screen
+   readers. */
+.quote-band{background:var(--sand-deep)}
+.quote-band .wrap{max-width:860px}
+.quote-fig{margin:0}
+.quote-mark{display:block;font-family:var(--serif);font-size:clamp(92px,10vw,132px);
+  line-height:.62;color:var(--sage);margin-bottom:6px}
+.quote-fig blockquote{margin:0;font-family:var(--serif);font-weight:300;
+  font-size:clamp(20px,2.1vw,28px);line-height:1.5;color:var(--ink);
+  text-wrap:pretty}
+.quote-fig figcaption{margin-top:28px;font-size:15px;color:var(--muted)}

@@ -7,6 +7,7 @@ import Services from './components/Services'
 import VideoBand from './components/VideoBand'
 import Journey from './components/Journey'
 import Faq from './components/Faq'
+import Testimonial from './components/Testimonial'
 import Discovery from './components/Discovery'
 import Mailing from './components/Mailing'
 import Footer from './components/Footer'
@@ -30,6 +31,7 @@ export default function App() {
       <VideoBand />
       <Journey />
       <Faq />
+      <Testimonial />
       <Discovery />
       <Mailing />
       <Footer />

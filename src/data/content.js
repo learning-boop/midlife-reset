@@ -628,6 +628,26 @@ export const faqs = [
   ['What if I have an urgent health concern?', 'This service does not provide emergency care. For urgent concerns, please contact your GP, NHS 111, or 999.'],
 ]
 
+/* The first patient words on the site, supplied by the clinic on 18 December
+   2026. Kept exactly as written, because it is the patient's own account and
+   tidying someone's testimonial would quietly make it ours.
+
+   It is about the discovery call, which is why the section sits immediately
+   before the invitation to book one: the reassurance lands at the moment of
+   the ask rather than as decoration further up the page.
+
+   An array of one. A second testimonial needs no new markup, only an entry. */
+export const testimonials = {
+  kicker: 'In their words',
+  items: [
+    {
+      quote:
+        'I wasn’t sure what to expect from the discovery call, but Dr Sarika put me at ease straight away. She really listened, asked thoughtful questions, and explained how she works without any pressure. For the first time in a while I felt like someone understood what I was going through. I’m genuinely looking forward to my full consultation!',
+      name: 'S. White',
+    },
+  ],
+}
+
 export const discovery = {
   kicker: 'Ready to begin?',
   title: 'You don’t need to know exactly what support you need yet.',
