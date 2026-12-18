@@ -26,8 +26,12 @@ export const site = {
   // two lines in turns all of that on at once, adds the phone line to the
   // page and puts `telephone` into the structured data. Nothing else to
   // remember on the day it arrives.
-  phone: '',
-  phoneDisplay: '',
+  // Supplied 18 December 2026. `phone` is E.164 for the tel: link, because a
+  // phone dialling it may be abroad or on a network that will not guess the
+  // country from a leading 0. `phoneDisplay` is the same number spaced the way
+  // a UK mobile is normally written and read aloud.
+  phone: '+447885427419',
+  phoneDisplay: '07885 427419',
 
   // Supplied with the round 2 brief. Used by the contact page.
   whatsapp: '447885427419',
