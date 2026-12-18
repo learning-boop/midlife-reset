@@ -503,7 +503,13 @@ export const fees = {
         'Monthly 20-minute doctor review: progress, side effects and plan adjustments',
         'Support between appointments',
       ],
-      note: 'Medication, if prescribed, is bought separately from any UK pharmacy, so you can choose the best price. Blood tests are charged separately. Minimum 3 months; cancel anytime after that.',
+      // CAP 12.12 restricts promoting a prescription-only medicine to the
+      // public, and "so you can choose the best price" invited the reader to
+      // shop around for one. The cost facts survive the rewrite: the clinic
+      // does not charge for the medicine, and the minimum term stays, because
+      // this is the only recurring fee on the page and the only place a
+      // patient is told there is a commitment at all.
+      note: 'If anything is prescribed, it is dispensed by a UK pharmacy and paid for separately. Prescription costs are not included in our fees. Blood tests are charged separately. Minimum 3 months; cancel anytime after that.',
     },
     {
       name: 'Midlife Metabolic Health Assessment',
