@@ -61,7 +61,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <About />
+      <About priority />
 
       <section className="quals" id="qualifications">
         <div className="wrap">

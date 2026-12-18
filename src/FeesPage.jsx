@@ -17,7 +17,7 @@ export default function FeesPage() {
       <Header />
       <Fees />
       <Cancellation />
-      <Discovery />
+      <Discovery priority />
       <Footer />
     </>
   )
