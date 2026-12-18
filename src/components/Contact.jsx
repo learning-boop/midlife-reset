@@ -84,7 +84,7 @@ export default function Contact() {
               {site.whatsapp && (
                 <li>
                   WhatsApp:{' '}
-                  <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">
+                  <a href={site.whatsapp} target="_blank" rel="noopener">
                     send a WhatsApp message
                   </a>
                 </li>

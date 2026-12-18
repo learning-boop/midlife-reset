@@ -33,8 +33,6 @@ export const site = {
   phone: '+447885427419',
   phoneDisplay: '07885 427419',
 
-  // Supplied with the round 2 brief. Used by the contact page.
-  whatsapp: '447885427419',
   // Supplied 17 November 2026. Address only, no mailto: — the footer adds
   // that. Mail for this domain is handled by the site's own server (its MX
   // record points at itself), so the mailbox has to exist in cPanel for
