@@ -517,6 +517,12 @@ footer a:hover{color:#fff}
   .fcontact a{min-height:44px}
   footer li{margin-bottom:0}
   footer li a{display:inline-flex;align-items:center;min-height:40px}
+  /* The same reach for the way back to the cookie question. It is a
+     button rather than a list link, so the rule above never covered it
+     and it stayed 17px tall while every link beside it grew to 40.
+     Consent has to be as easy to withdraw as it was to give, and a
+     target a thumb misses is not that. */
+  .fcookies{display:inline-flex;align-items:center;min-height:40px}
   .social a{width:42px;height:42px}
   .social svg{width:19px;height:19px}
 
