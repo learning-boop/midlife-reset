@@ -77,6 +77,15 @@ function render_page(array $o, callable $body): void
 <meta name="twitter:title" content="<?= e($title) ?>">
 <meta name="twitter:description" content="<?= e($desc) ?>">
 <meta name="twitter:image" content="<?= e($image) ?>">
+<?php /* The site-wide block: the clinic, Dr Sarika and the website, exactly as
+   the React pages carry it. Lifted from the rendered home page at build time
+   into chrome.php, so the blog cannot disagree with the rest of the site about
+   the address or the qualifications. Without it the articles were floating
+   free: a search engine or an assistant reading one had nothing tying it to
+   the clinic that published it. The page's own Blog block follows. */ ?>
+<?php if (!empty($chrome['schema'])): ?>
+<script type="application/ld+json"><?= $chrome['schema'] ?></script>
+<?php endif; ?>
 <?php if (!empty($o['jsonld'])): ?>
 <script type="application/ld+json"><?= json_encode(
     $o['jsonld'],

@@ -5,6 +5,7 @@ import MetabolicPage from './MetabolicPage'
 import LongevityPage from './LongevityPage'
 import FeesPage from './FeesPage'
 import PrivacyPage from './PrivacyPage'
+import ContactPage from './ContactPage'
 import NotFoundPage from './NotFoundPage'
 import { pages } from './data/pages'
 
@@ -20,6 +21,7 @@ const elements = {
   '/longevity': <LongevityPage />,
   '/fees': <FeesPage />,
   '/privacy': <PrivacyPage />,
+  '/contact': <ContactPage />,
   '/404': <NotFoundPage />,
 }
 

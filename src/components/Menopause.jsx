@@ -19,7 +19,10 @@ export default function Menopause() {
         </div>
 
         <div className="page-lead">
-          <Shot src={m.leadImage} alt="" />
+          {/* The big picture in the first screen, so it is what Largest
+              Contentful Paint is timing. Fetched eagerly and first;
+              every other image on the page stays lazy. */}
+          <Shot src={m.leadImage} alt="" priority />
         </div>
 
         <h2 className="sub">{m.stagesTitle}</h2>

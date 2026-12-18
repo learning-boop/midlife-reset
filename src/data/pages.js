@@ -1,3 +1,8 @@
+// The extension is required: the prerenderer and the sitemap generator import
+// this file directly with Node's ES module loader, which does not guess one
+// the way Vite does.
+import { site } from './content.js'
+
 // Every page of the site, in one list — the single place a page is declared.
 //
 // Three things used to keep their own copy of this list: the router, the
@@ -56,6 +61,18 @@ export const pages = [
     title: 'Fees: Menopause, Metabolic & Longevity Care | Kaya Reset',
     description:
       'Prices for menopause, metabolic, weight management and longevity assessments with Dr Sarika Gorantyal. Free 15-minute discovery call. Online or Newcastle.',
+  },
+  {
+    path: '/contact',
+    title: 'Contact & Location | Kaya Reset Clinic, Newcastle upon Tyne',
+    description:
+      'Book a free 15-minute discovery call, or see Dr Sarika Gorantyal at Great North Healthcare, Newcastle upon Tyne. Phone, email and map.',
+    priority: 0.8,
+    // Held back until there is a phone number to put on it. noindex keeps it
+    // out of search while it is incomplete, and vite.config already drops any
+    // noindex page from the sitemap, so filling in site.phone publishes it in
+    // one move. See the note on `phone` in content.js.
+    noindex: !site.phone,
   },
   {
     // Served by Apache for any address that does not exist. It is built like

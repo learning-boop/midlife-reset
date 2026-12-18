@@ -191,9 +191,17 @@ function writeChrome(html) {
   const footer = (html.match(/<footer[\s\S]*?<\/footer>/) || [])[0] || ''
   const menu = (html.match(/<div class="mobile-menu[\s\S]*?<\/div>\s*<\/header>/) || [])[0]
 
-  if (!css || !header || !footer) {
+  // The site-wide structured data — the clinic, Dr Sarika, the website itself —
+  // lifted from the page that has just rendered it rather than written out a
+  // second time for the blog. It is the same reasoning as the header and
+  // footer above: a hand-kept copy agrees with the original exactly once, on
+  // the day it is written, and the address or the qualifications then drift
+  // apart silently. schemaFor() puts the shared block first on every page.
+  const schema = (html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/) || [])[1] || ''
+
+  if (!css || !header || !footer || !schema) {
     throw new Error(
-      `chrome.php: could not find ${!css ? 'the stylesheet' : !header ? 'the header' : 'the footer'} ` +
+      `chrome.php: could not find ${!css ? 'the stylesheet' : !header ? 'the header' : !footer ? 'the footer' : 'the structured data'} ` +
       'in the rendered home page. The blog would be published without the site around it.'
     )
   }
@@ -212,6 +220,7 @@ function writeChrome(html) {
     `    'css' => ${JSON.stringify(css)},`,
     `    'header' => ${JSON.stringify(header)},`,
     `    'footer' => ${JSON.stringify(footer)},`,
+    `    'schema' => ${JSON.stringify(schema)},`,
     '];',
     '',
   ].join('\n')
@@ -219,7 +228,7 @@ function writeChrome(html) {
   const dir = resolve(DIST, 'inc')
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
   writeFileSync(resolve(dir, 'chrome.php'), php, 'utf8')
-  return { cssName: css.split('/').pop(), headerKb: Math.round(header.length / 1024), hasMenu: !!menu }
+  return { cssName: css.split('/').pop(), headerKb: Math.round(header.length / 1024), hasMenu: !!menu, schemaKb: Math.round(schema.length / 1024) }
 }
 
 async function main() {

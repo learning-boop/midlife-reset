@@ -22,14 +22,15 @@ function Page({ title, description, noindex, children }) {
 // The old addresses ended in .html, one real file per page. They are still in
 // the wild — in search results, in anything already linked or bookmarked — so
 // each one sends the reader to the page that replaced it instead of failing.
-const legacy = [
-  ['/index.html', '/'],
-  ['/about.html', '/about'],
-  ['/menopause.html', '/menopause'],
-  ['/metabolic.html', '/metabolic'],
-  ['/longevity.html', '/longevity'],
-  ['/fees.html', '/fees'],
-]
+// Derived from the page list rather than typed out. The hand-written version
+// of this had already fallen behind — /privacy.html and /404.html were missing
+// — which is the failure this file's own comment above warns about. Built from
+// `pages`, a new page brings its .html address with it and cannot be
+// forgotten.
+const legacy = pages.map(({ path }) => [
+  path === '/' ? '/index.html' : `${path}.html`,
+  path,
+])
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

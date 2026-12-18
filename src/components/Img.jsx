@@ -21,7 +21,15 @@ const PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent(
 // And the WebP written beside each photograph, which is the same picture at
 // about two-thirds the bytes. If one is ever missing or refused, onError puts
 // the original file back, so the worst case is the page it had before.
-export default function Img({ src, fallback, alt = '', ...rest }) {
+// `priority` marks the one image a page should fetch before anything else:
+// the big one in the first screen, which is usually what Largest Contentful
+// Paint is timing. It drops loading="lazy" (a lazy image is fetched late by
+// definition) and asks the browser to put it at the front of the queue.
+//
+// At most one image per page should carry it. Promoting a second, or one that
+// is below the fold, does not make that image early — it makes the real one
+// late, because they are then competing for the same connection.
+export default function Img({ src, fallback, alt = '', priority = false, ...rest }) {
   const meta = images[src]
 
   // A call site that describes the picture itself wins; otherwise the
@@ -54,7 +62,7 @@ export default function Img({ src, fallback, alt = '', ...rest }) {
     <img
       src={meta ? meta.webp : src}
       alt={described}
-      loading="lazy"
+      {...(priority ? { fetchpriority: 'high' } : { loading: 'lazy' })}
       {...(meta ? { width: meta.w, height: meta.h } : null)}
       onError={onError}
       {...rest}

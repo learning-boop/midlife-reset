@@ -1521,3 +1521,49 @@ summary:hover .ic{border-color:var(--plum);color:var(--plum)}
   text-decoration:underline;text-underline-offset:3px;opacity:.85}
 .fcookies:hover{opacity:1}
 .fcookies:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:2px}
+
+/* The FAQ question is an h3 for structure only; it must look exactly as it did
+   as a span. font:inherit covers family, size, weight and line-height, and
+   display:inline keeps it in the summary's flow beside the marker.
+
+   letter-spacing is the one that bites and the one the brief leaves out: the
+   global h1,h2,h3 rule sets -.015em, which a span never received, so without
+   this line every question would quietly tighten the day it became a heading. */
+.faq-list summary h3.faq-h{font:inherit;letter-spacing:normal;margin:0;display:inline}
+
+/* ── Contact and location ─────────────────────────────────────────────────
+   The brief supplies its own spacing and colours; these use the site's own
+   tokens and section rhythm instead, so the page sits with the other seven
+   rather than beside them. */
+.contact-hero{background:var(--sand);padding-bottom:0}
+.contact-hero .lede{max-width:62ch;margin:14px 0 28px}
+.contact-grid-wrap{background:var(--sand);padding-top:48px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:start}
+.contact-grid h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:14px}
+.contact-grid h2 + ul{margin-bottom:34px}
+.contact-grid ul{list-style:none;display:grid;gap:12px}
+.contact-grid li{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.contact-grid li strong{color:var(--ink);font-weight:500}
+.contact-grid a{color:var(--plum);text-decoration:underline;text-underline-offset:2px}
+/* <address> is the right element and italic is the wrong look for it. */
+.contact-grid address{font-style:normal;line-height:1.7;color:var(--muted)}
+
+.map{height:320px;border-radius:var(--r-img);overflow:hidden;background:var(--sand-deep);
+  display:flex;align-items:center;justify-content:center;margin:22px 0 10px}
+.map iframe{display:block;width:100%;height:100%;border:0}
+.map button{font-family:var(--sans);font-size:15px;padding:12px 24px;
+  border-radius:var(--r-pill);border:1px solid var(--green);
+  background:var(--sand);color:var(--green);cursor:pointer;
+  transition:background .18s ease}
+.map button:hover{background:var(--white)}
+.map button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+
+/* The one thing on the page that must not be skimmed past. */
+.urgent{background:var(--sand);padding-top:40px}
+.urgent p{background:var(--clay-soft);border-radius:var(--r-img);
+  padding:18px 22px;color:var(--ink);max-width:none}
+.urgent strong{color:var(--terracotta-deep)}
+
+@media (max-width:760px){
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+}

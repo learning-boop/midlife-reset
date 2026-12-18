@@ -1,3 +1,4 @@
+import Img from './Img'
 // The clinic's monogram: the interlocked S and G with two gold leaves.
 //
 // This is the supplied artwork, cut out of the full lockup and matted to
@@ -10,7 +11,7 @@
 // DOM as an invalid <img> attribute.
 export default function LogoMark({ size, ...rest }) {
   return (
-    <img className="mark" src="/logo-mark.png" alt="" aria-hidden="true" {...rest} />
+    <Img className="mark" src="/logo-mark.png" alt="" aria-hidden="true" {...rest} />
   )
 }
 

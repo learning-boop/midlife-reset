@@ -1,5 +1,6 @@
 import { fees, site } from '../data/content'
 import BookLink from './BookLink'
+import Img from './Img'
 import SiteLink from './SiteLink'
 import FillText from './FillText'
 
@@ -141,7 +142,7 @@ export default function Fees() {
             they stay here as the detail under it. */}
         <p className="booked-via">
           {fees.bookedVia}
-          <img src="/images/helfy.png" alt="helfy by The Wellbeing Doctors" />
+          <Img src="/images/helfy.png" alt="helfy by The Wellbeing Doctors" />
         </p>
         <p className="seen-at">
           {fees.seenAt}{' '}

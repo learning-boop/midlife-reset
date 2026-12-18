@@ -162,3 +162,11 @@ RedirectMatch 404 ^/inc/
     Require all denied
   </IfModule>
 </FilesMatch>
+
+# llms.txt and robots.txt carry pound signs and other non-ASCII. Apache serves
+# .txt as text/plain but says nothing about the encoding, and a browser left to
+# guess reads the UTF-8 bytes as Latin-1, so every £165 arrives as Â£165.
+# Saying utf-8 once here settles it for every text file on the site.
+<IfModule mod_mime.c>
+  AddType "text/plain; charset=utf-8" .txt
+</IfModule>

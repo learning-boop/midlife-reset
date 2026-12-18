@@ -14,6 +14,23 @@ export const site = {
   // filling these in is all it takes to bring the line and the link back.
   // They held themidlifereset.uk, from the branding before the rename.
   domain: '',
+
+  // The clinic's phone number, in two forms: `phone` for a tel: link (E.164,
+  // no spaces) and `phoneDisplay` for the page to show. Both empty until
+  // Creators Touch send the real number.
+  //
+  // This pair is also the switch that publishes the contact page. While it is
+  // empty the page exists and renders, but it is kept out of the menu, the
+  // footer and the sitemap and marked noindex, which is what "build it now,
+  // publish it when we send the number" amounts to in practice. Filling these
+  // two lines in turns all of that on at once, adds the phone line to the
+  // page and puts `telephone` into the structured data. Nothing else to
+  // remember on the day it arrives.
+  phone: '',
+  phoneDisplay: '',
+
+  // Supplied with the round 2 brief. Used by the contact page.
+  whatsapp: '447885427419',
   // Supplied 17 November 2026. Address only, no mailto: — the footer adds
   // that. Mail for this domain is handled by the site's own server (its MX
   // record points at itself), so the mailbox has to exist in cPanel for
@@ -101,6 +118,14 @@ export const nav = [
   { label: 'FAQs', href: '/#faq', burgerOnly: true },
   { label: 'Articles', href: '/articles' },
 ]
+// Contact joins the menu directly after Fees, and only when there is a phone
+// number to show, since the page is held back until then. See `site.phone`.
+// Spliced by position rather than pushed, so it lands where the brief asks
+// even as other entries are added around it.
+if (site.phone) {
+  const afterFees = nav.findIndex((n) => n.href === '/fees') + 1
+  nav.splice(afterFees || nav.length, 0, { label: 'Contact', href: '/contact' })
+}
 
 export const hero = {
   kicker: 'Dr Sarika Gorantyal · Lifestyle Medicine & Longevity Doctor',
@@ -680,6 +705,47 @@ export const footer = {
       ['FAQs', '/#faq'],
       ['Cancellation policy', '/fees#cancellation'],
       ['Privacy policy', '/privacy'],
+      // Added with the phone number, alongside the menu entry. See `site.phone`.
+      ...(site.phone ? [['Contact and location', '/contact']] : []),
     ]],
   ],
+}
+
+// The contact and location page. Wording is the client's, from the round 2
+// brief, reproduced as given.
+export const contact = {
+  title: 'Contact and location',
+  lead:
+    'Most people start with a free 15-minute discovery call. Appointments are online across the UK, or face to face in Newcastle upon Tyne.',
+  cta: 'Book a free 15-minute call',
+  ways: {
+    heading: 'Ways to book',
+    items: [
+      ['Free discovery call:', 'choose a time', 'https://calendar.app.google/cga581qW8TzRLvvG7'],
+      ['Online appointments:', 'Book on helfy', 'https://app.helfylabs.com/clinic?teamToken=0624C2',
+        'booked and held on helfy.'],
+      ['Face to face in Newcastle:', 'Great North Healthcare', 'https://gnhealth.co.uk/',
+        ', booked after your discovery call.', 'at '],
+    ],
+  },
+  reach: { heading: 'Get in touch' },
+  place: {
+    heading: 'Where to find us',
+    lines: [
+      'Kaya Reset Clinic at Great North Healthcare',
+      'Suite F6, Milburn House',
+      '19 Dean Street',
+      'Newcastle upon Tyne',
+      'NE1 1PQ',
+    ],
+    mapButton: 'Show map (loads Google Maps)',
+    mapLink:
+      'https://www.google.com/maps/search/?api=1&query=Milburn+House%2C+19+Dean+Street%2C+Newcastle+upon+Tyne+NE1+1PQ',
+    mapQuery: 'Milburn House, 19 Dean Street, Newcastle upon Tyne NE1 1PQ',
+    mapTitle: 'Map showing Milburn House, 19 Dean Street, Newcastle upon Tyne',
+    openInMaps: 'Open in Google Maps',
+  },
+  urgent:
+    'For urgent concerns, please contact your GP, NHS 111, or 999.',
+  urgentLead: 'This service does not provide emergency care.',
 }

@@ -1,3 +1,4 @@
+import { site } from './content'
 // Structured data, page by page.
 //
 // This is the part of the page written for machines rather than readers: it
@@ -42,6 +43,11 @@ const shared = {
       description:
         'Doctor-led menopause, metabolic health and longevity care with Dr Sarika Gorantyal, GP. Online across the UK and face to face in Newcastle upon Tyne.',
       email: 'drsarika@kayaresetclinic.co.uk',
+      // Spread in rather than written flat, so the field is simply absent
+      // until there is a number. An empty "telephone" in structured data is a
+      // worse answer than no telephone at all: it is a claim that the clinic
+      // has no phone. See the note on `phone` in content.js.
+      ...(site.phone ? { telephone: site.phone } : {}),
       medicalSpecialty: 'PrimaryCare',
       areaServed: [
         { '@type': 'City', name: 'Newcastle upon Tyne' },
@@ -61,7 +67,10 @@ const shared = {
       name: 'Great North Healthcare',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Suite F.6 (Ground Floor), Milburn House, 19 Dean Street',
+        // Written exactly as the Google Business Profile writes it. A local listing
+        // and a page that disagree about the address are two businesses as far as
+        // Google is concerned, which is the whole reason this field is fussy.
+        streetAddress: 'Suite F6, Milburn House, 19 Dean Street',
         addressLocality: 'Newcastle upon Tyne',
         postalCode: 'NE1 1PQ',
         addressCountry: 'GB',
@@ -208,6 +217,25 @@ const byPath = {
     }),
   ],
 
+  '/contact': [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      '@id': `${SITE}/contact#webpage`,
+      url: `${SITE}/contact`,
+      name: 'Contact and location',
+      inLanguage: 'en-GB',
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#clinic` },
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE}/contact` },
+        ],
+      },
+    },
+  ],
   '/about': [
     {
       '@context': 'https://schema.org',
